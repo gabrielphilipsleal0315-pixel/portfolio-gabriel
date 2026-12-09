@@ -7,7 +7,7 @@
 **Sites que trazem clientes para negócios locais.**
 Barbearias, salões, esmalterias, restaurantes e outros negócios do bairro.
 
-[Ver o portfólio](https://gabrielphilipsleal0315-pixel.github.io/portfolio-gabriel/) · [Ver a versão escura](https://gabrielphilipsleal0315-pixel.github.io/portfolio-gabriel/site-escuro/)
+[Ver o portfólio](https://gabrielphilipsleal0315-pixel.github.io/portfolio-gabriel/)
 
 </div>
 
@@ -25,8 +25,7 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 
 | Caminho | O que é |
 | --- | --- |
-| [`index.html`](index.html) | Portfólio principal, claro e minimalista |
-| [`site-escuro/`](site-escuro/index.html) | Versão escura da Leal Web, com a paleta ciano |
+| [`index.html`](index.html) | O portfólio completo, em um arquivo só |
 | [`marca/logo/`](marca/logo) | Símbolo do logo em SVG e foto de perfil para redes sociais |
 | [`marca/videos/`](marca/videos) | Animações do logo (quadrada e horizontal com o nome) |
 | [`assets/`](assets) | Favicon, imagens de prévia de link e as imagens deste README |
@@ -44,15 +43,13 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 </tr>
 <tr>
 <td width="50%"><img src="assets/readme/portfolio-rodape.jpg" alt="Rodapé preto com o logo animado e LEAL WEB gigante"></td>
-<td width="50%"><img src="assets/readme/escuro-topo.jpg" alt="Topo da versão escura com tela de exemplo de barbearia"></td>
+<td width="50%"><img src="assets/readme/portfolio-celular.jpg" alt="Portfólio aberto no celular"></td>
 </tr>
 <tr>
 <td><b>Rodapé com o logo animado.</b> As peças do logo entram em diagonal e o nome gigante sobe letra por letra.</td>
-<td><b>Versão escura.</b> Fundo animado com luz ciano, telas de exemplo e arcos de luz.</td>
+<td><b>Feito para o celular.</b> Tudo se ajusta à tela pequena, onde o cliente está.</td>
 </tr>
 </table>
-
-<p align="center"><img src="assets/readme/portfolio-celular.jpg" width="300" alt="Portfólio aberto no celular"></p>
 
 ### Animações
 
@@ -64,9 +61,9 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 
 ## Feito com
 
-HTML, CSS e JavaScript puros, sem framework. As animações usam [GSAP](https://gsap.com) com ScrollTrigger, e a rolagem suave usa [Lenis](https://lenis.darkroom.engineering). Fontes Inter, Inter Tight e Sora, do Google Fonts.
+HTML, CSS e JavaScript puros, sem framework. As animações usam [GSAP](https://gsap.com) com ScrollTrigger, e a rolagem suave usa [Lenis](https://lenis.darkroom.engineering). Fontes Inter e Inter Tight, do Google Fonts.
 
-Cada site é **um arquivo só**: abra o `index.html` no navegador (com internet, para carregar as bibliotecas e as fontes).
+O site é **um arquivo só**: abra o `index.html` no navegador (com internet, para carregar as bibliotecas e as fontes).
 
 ## Publicar no GitHub Pages
 
