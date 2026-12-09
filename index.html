@@ -260,15 +260,6 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .socials a:hover{background:#000}
 .socials svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8}
 .ab .name{margin-top:16px;font:600 19px "Inter Tight",system-ui,sans-serif}.ab .role{color:var(--gray);font-size:14px}
-.hist{margin-top:44px}.hist h4{font:500 16px "Inter",system-ui,sans-serif;margin:0 0 14px}
-.hcards{position:relative}
-.hc{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.hc b{font:600 15px "Inter Tight",system-ui,sans-serif;display:block}.hc small{color:var(--gray2);font-size:12px}.hc span{font-size:12px;color:var(--gray2)}
-.hc+.hc{margin-top:10px}
-.hcards.closed .hc:not(:first-child){position:absolute;left:0;right:0;top:0;margin:0}
-.hcards.closed .hc:nth-child(2){transform:translateY(8px) scale(.96);z-index:-1;opacity:.9}
-.hcards.closed .hc:nth-child(3){transform:translateY(16px) scale(.92);z-index:-2;opacity:.8}
-.showall{display:flex;margin:30px auto 0;align-items:center;gap:6px;background:#fff;border:0;border-radius:999px;padding:9px 16px;font:600 13px "Inter",system-ui,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08);min-height:40px}
 .txt p{font:500 clamp(18px,1.7vw,21px)/1.5 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:var(--gray2);margin-bottom:22px}
 .txt p b{color:var(--ink);font-weight:600}
 .sign{font:400 64px/1 "Mrs Saint Delafield",cursive;margin-top:10px}
@@ -283,14 +274,6 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
           <div class="socials"><a href="https://www.instagram.com/philip_leal_03/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg></a><a href="https://github.com/gabrielphilipsleal0315-pixel" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12 12 0 0 0-6.4 0C6.1 1.4 5 1.7 5 1.7a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.5 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg></a></div>
         </div>
         <div class="name">Gabriel Leal</div><div class="role">Criador de sites · Leal Web</div>
-        <div class="hist"><h4>Minha trajetória</h4>
-          <div class="hcards closed" id="hcards">
-            <div class="hc"><div><b>Leal Web</b><small>Criador de sites</small></div><span>Agora</span></div>
-            <div class="hc"><div><b>Freelancer</b><small>Sites para negócios locais</small></div><span>Em andamento</span></div>
-            <div class="hc"><div><b>Estudos</b><small>HTML, CSS, JavaScript e animações</small></div><span>Sempre</span></div>
-          </div>
-          <button class="showall" id="showall" aria-expanded="false">Ver tudo <span aria-hidden="true">▾</span></button>
-        </div>
       </div>
       <div class="txt">
         <p data-read><b>Eu gosto de transformar ideias em coisas que funcionam.</b> Comecei fazendo sites por curiosidade e descobri que um bom site muda o dia a dia de quem tem um negócio.</p>
@@ -584,8 +567,6 @@ function onScroll(y){
 }
 addEventListener('scroll',()=>onScroll(scrollY),{passive:true}); onScroll(scrollY);
 
-/* trajetória: ver tudo */
-$('#showall').addEventListener('click',e=>{ const h=$('#hcards'), closed=h.classList.toggle('closed'); e.currentTarget.setAttribute('aria-expanded',!closed); e.currentTarget.firstChild.textContent = closed?'Ver tudo ':'Mostrar menos ' });
 
 /* palavra que troca no rodapé */
 const words = ['criar','construir','lançar','crescer'], rot = $('#rot'); let wi = 0;
