@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gabrielphilipsleal0315-pixel.github.io/portfolio-gabriel/sitemap.xml
