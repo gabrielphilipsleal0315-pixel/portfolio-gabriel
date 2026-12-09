@@ -73,7 +73,7 @@ O site é **um arquivo só**: abra o `index.html` no navegador (com internet, pa
 ## Observações
 
 - Os projetos mostrados são telas de exemplo. A esmalteria é uma **demonstração conceitual**, e o cliente real da barbearia só aparece com autorização dele.
-- Contatos, foto e valores dos planos ainda vão ser preenchidos.
+- Foto e valores dos planos ainda vão ser preenchidos.
 
 ---
 
