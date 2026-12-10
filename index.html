@@ -291,6 +291,18 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .steps3 b{display:flex;gap:8px;align-items:center;font:600 15px "Inter Tight",system-ui,sans-serif}.steps3 b svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
 .steps3 p{color:var(--gray2);font-size:14px;margin-top:6px}
 .pbox{background:#EDEDED;border-radius:24px;padding:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan{background:#fff;border-radius:18px;padding:26px;position:relative;display:flex;flex-direction:column}
+.plan .tag{position:absolute;top:22px;left:26px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#E3F5FC;color:#035A7A}
+.plan h3{font-size:24px;letter-spacing:-.02em;margin-top:34px}
+.plan .d{color:var(--gray2);font-size:14px;margin:8px 0 18px;min-height:42px}
+.plan .price{font-size:clamp(30px,3vw,38px)}.plan .price .from{font:500 13px "Inter",system-ui,sans-serif;color:var(--gray2);margin:0 6px 0 0;letter-spacing:0}
+.plan .parc{font-size:14px;font-weight:500;margin-top:6px}.plan .parc span{color:var(--gray2);font-weight:400;white-space:nowrap}
+.plan .mens{font-size:13px;color:var(--gray2);margin-top:4px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.plan .checks{grid-template-columns:minmax(0,1fr);gap:10px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .d{min-height:0}.plan:not(.rec) h3{margin-top:0}}
+
 .prow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px}
 .pl,.pr{background:#fff;border-radius:18px;padding:28px;position:relative}
 .dark{position:relative;margin:-40px 0 28px -16px;border-radius:20px;background:#0A0A0A;color:#fff;padding:24px;aspect-ratio:1.55;transform:rotate(-4deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
@@ -320,36 +332,36 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
       <div><b><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Proposta</b><p>Eu mostro qual plano serve para você e o valor final.</p></div>
       <div><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Entrega</b><p>Seu site no ar, com um endereço para você divulgar.</p></div>
     </div>
-    <div class="pbox" data-in>
-      <div class="prow">
-        <div class="pl">
-          <div class="dark" id="dark"><span class="chip">Atendimento direto</span>
-            <svg class="bolt" viewBox="15 28 370 373" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F4"/><stop offset=".5" stop-color="#8C8C8C"/><stop offset="1" stop-color="#3A3A3A"/></linearGradient><linearGradient id="m2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDEFFF"/><stop offset=".6" stop-color="#00B4F0"/><stop offset="1" stop-color="#035A7A"/></linearGradient></defs><path fill="url(#m1)" d="M102.17,30.85 Q103.11,28.00 105.31,30.04 L175.14,94.96 Q177.34,97.00 176.40,99.85 L133.63,229.45 Q130.81,238.00 139.81,238.00 L221.81,238.00 Q224.81,238.00 223.87,240.85 L206.94,292.15 Q206.00,295.00 203.00,295.00 L55.00,295.00 Q15.00,295.00 27.54,257.01 Z"/><path fill="url(#m2)" d="M293.54,398.15 Q292.60,401.00 290.40,398.96 L220.57,334.04 Q218.37,332.00 219.31,329.15 L266.37,186.55 Q269.19,178.00 260.19,178.00 L178.19,178.00 Q175.19,178.00 176.13,175.15 L193.06,123.85 Q194.00,121.00 197.00,121.00 L345.00,121.00 Q385.00,121.00 372.46,158.99 Z"/></svg>
-            <h3><span>Sites para negócios locais</span><br>que querem crescer.</h3></div>
-          <span class="chip"><span class="dot"></span>Vagas abertas</span>
-          <h3 class="big">Me chama hoje</h3>
-          <p>Você fala direto com quem faz o seu site.</p>
-        </div>
-        <div class="pr">
-          <h3>Agendamento online</h3>
-          <p class="d">Seu cliente escolhe o serviço, o dia e o horário pelo site. <span>Para barbearias, salões, manicures e oficinas.</span></p>
-          <div class="price">R$ 990<small>+ R$ 99,90/mês opcional</small></div>
-          <ul class="checks"><li>Agendamento online</li><li>Painel para mudar horários e preços</li><li>Botão de WhatsApp</li><li>Feito para o celular</li><li>Pronto para o Google</li><li>Mapa e endereço</li></ul>
-          <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
-        </div>
+    <div class="pbox plans" data-in>
+      <div class="plan">
+        <h3>Página de apresentação</h3>
+        <p class="d">Uma página com até 15 produtos ou serviços.</p>
+        <div class="price">R$ 490</div>
+        <p class="parc">ou 12x de R$ 49 no cartão <span>(total R$&nbsp;588)</span></p>
+        <p class="mens">+ R$ 49,90/mês opcional para manter o site no ar</p>
+        <ul class="checks"><li>Botão de WhatsApp</li><li>Mapa e endereço</li><li>Feito para o celular</li><li>Preparado para o Google</li></ul>
+        <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
-      <div class="single">
-        <div><h3>Página de apresentação</h3><p>Uma página com até 15 produtos ou serviços.</p><div class="sp">R$ 490<small>+ R$ 49,90/mês opcional</small></div></div>
-        <ul><li>Botão de WhatsApp</li><li>Mapa e endereço</li><li>Feito para o celular</li><li>Pronto para o Google</li></ul>
-        <a class="btn plain" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar</a>
+      <div class="plan rec"><span class="tag">Recomendado</span>
+        <h3>Agendamento online</h3>
+        <p class="d">Seu cliente escolhe o serviço, o dia e o horário pelo site.</p>
+        <div class="price">R$ 990</div>
+        <p class="parc">ou 12x de R$ 99 no cartão <span>(total R$&nbsp;1.188)</span></p>
+        <p class="mens">+ R$ 99,90/mês opcional para manter o site no ar</p>
+        <ul class="checks"><li>Agendamento online</li><li>Painel para mudar horários e preços</li><li>Botão de WhatsApp</li><li>Feito para o celular</li></ul>
+        <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
-      <div class="single">
-        <div><h3>Pedidos pelo site</h3><p>Cardápio, vitrine ou delivery, com pedido organizado.</p><div class="sp">a partir de R$ 1.990<small>+ R$ 149,90/mês opcional</small></div></div>
-        <ul><li>Carrinho de pedidos</li><li>Painel de pedidos</li><li>Cardápio ou catálogo</li><li>Botão de WhatsApp</li></ul>
-        <a class="btn plain" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar</a>
+      <div class="plan">
+        <h3>Pedidos pelo site</h3>
+        <p class="d">Cardápio, vitrine ou delivery, com pedido organizado.</p>
+        <div class="price"><small class="from">a partir de</small>R$ 1.990</div>
+        <p class="parc">ou 12x de R$ 199 no cartão <span>(total R$&nbsp;2.388)</span></p>
+        <p class="mens">+ R$ 149,90/mês opcional para manter o site no ar</p>
+        <ul class="checks"><li>Carrinho de pedidos</li><li>Painel de pedidos</li><li>Cardápio ou catálogo</li><li>Botão de WhatsApp</li></ul>
+        <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
     </div>
-    <p class="note" style="margin-top:14px">À vista no Pix ou em até 12x no cartão. A mensalidade é opcional e cuida de manter o site no ar.</p>
+    <p class="note" style="margin-top:14px">À vista no Pix ou parcelado no cartão, com os juros da maquininha já no valor da parcela. A mensalidade é opcional.</p>
   </div>
 </section>
 
@@ -642,8 +654,6 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.from('#slist li',{x:40,opacity:0,stagger:.1,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#slist',start:'top 80%'}});
 
   /* cartão escuro dos preços balança ao entrar */
-  gsap.from('#dark',{rotate:-14,y:60,opacity:0,duration:1.1,ease:'back.out(1.6)',scrollTrigger:{trigger:'#dark',start:'top 85%'}});
-  gsap.to('#dark .bolt',{rotate:8,y:-8,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut',transformOrigin:'50% 50%'});
 
   /* mancha do blog muda de forma */
   gsap.to('#blobp',{attr:{d:'M210 30 C290 60 350 120 300 190 C260 260 240 300 170 270 C100 250 40 200 90 140 C120 90 150 20 210 30 Z'},duration:4,repeat:-1,yoyo:true,ease:'sine.inOut'});
