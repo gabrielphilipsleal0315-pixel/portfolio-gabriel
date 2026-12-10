@@ -293,15 +293,26 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .pbox{background:#EDEDED;border-radius:24px;padding:8px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .plan{background:#fff;border-radius:18px;padding:26px;position:relative;display:flex;flex-direction:column}
-.plan .tag{position:absolute;top:22px;left:26px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#E3F5FC;color:#035A7A}
+.plan .tag,.upkeep .tag{position:absolute;top:22px;left:26px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#E3F5FC;color:#035A7A}
+.upkeep .tag.gray{background:#EDEDED;color:#3A3A3A}
 .plan h3{font-size:24px;letter-spacing:-.02em;margin-top:34px}
 .plan .d{color:var(--gray2);font-size:14px;margin:8px 0 18px;min-height:42px}
-.plan .price{font-size:clamp(30px,3vw,38px)}.plan .price .from{font:500 13px "Inter",system-ui,sans-serif;color:var(--gray2);margin:0 6px 0 0;letter-spacing:0}
-.plan .parc{font-size:14px;font-weight:500;margin-top:6px}.plan .parc span{color:var(--gray2);font-weight:400;white-space:nowrap}
-.plan .mens{font-size:13px;color:var(--gray2);margin-top:4px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.pricebox{background:#F3F3F3;border-radius:14px;padding:16px 18px}
+.pricebox .ref{font-size:12px;color:var(--gray2);margin-bottom:6px}
+.plan .price{font-size:clamp(34px,3.4vw,44px);font-weight:700;white-space:nowrap}.plan .price .from{display:block;font:500 13px "Inter",system-ui,sans-serif;color:var(--gray2);margin:0 0 2px;letter-spacing:0}
+.plan .parc{font-size:15px;font-weight:600;margin-top:6px}
 .plan .checks{grid-template-columns:minmax(0,1fr);gap:10px}
 .plan .btn{margin-top:auto;align-self:flex-start}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .d{min-height:0}.plan:not(.rec) h3{margin-top:0}}
+.upkeep{margin-top:8px;background:#fff;border-radius:24px;padding:30px}
+.upkeep h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em}
+.upkeep .ul{color:var(--gray2);font-size:15px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.opt{position:relative;background:#F3F3F3;border-radius:18px;padding:26px}
+.opt h4{font-size:20px;letter-spacing:-.01em;margin-top:34px}
+.opt .v{font-size:14px;font-weight:600;margin-top:6px}
+.opt .checks{grid-template-columns:minmax(0,1fr);gap:10px;margin:18px 0 16px}
+.opt .f{font-size:13px;color:var(--gray2)}
+@media(max-width:900px){.plans,.opts{grid-template-columns:minmax(0,1fr)}.plan .d{min-height:0}.plan:not(.rec) h3{margin-top:0}.upkeep{padding:22px}}
 
 .prow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px}
 .pl,.pr{background:#fff;border-radius:18px;padding:28px;position:relative}
@@ -336,32 +347,50 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
       <div class="plan">
         <h3>Página de apresentação</h3>
         <p class="d">Uma página com até 15 produtos ou serviços.</p>
-        <div class="price">R$ 490</div>
-        <p class="parc">ou 12x de R$ 49 no cartão <span>(total R$&nbsp;588)</span></p>
-        <p class="mens">+ R$ 49,90/mês opcional para manter o site no ar</p>
+        <div class="pricebox">
+          <p class="ref">No mercado: R$ 500 a R$ 3.000 com freelancer</p>
+          <div class="price"><small class="from" aria-hidden="true" style="visibility:hidden">a partir de</small>R$ 490</div>
+          <p class="parc">ou em até 12x de R$ 49</p>
+        </div>
         <ul class="checks"><li>Botão de WhatsApp</li><li>Mapa e endereço</li><li>Feito para o celular</li><li>Preparado para o Google</li></ul>
         <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
       <div class="plan rec"><span class="tag">Recomendado</span>
         <h3>Agendamento online</h3>
         <p class="d">Seu cliente escolhe o serviço, o dia e o horário pelo site.</p>
-        <div class="price">R$ 990</div>
-        <p class="parc">ou 12x de R$ 99 no cartão <span>(total R$&nbsp;1.188)</span></p>
-        <p class="mens">+ R$ 99,90/mês opcional para manter o site no ar</p>
+        <div class="pricebox">
+          <p class="ref">Sistemas prontos: R$ 76 a R$ 110 por mês, sem site próprio</p>
+          <div class="price"><small class="from" aria-hidden="true" style="visibility:hidden">a partir de</small>R$ 990</div>
+          <p class="parc">ou em até 12x de R$ 99</p>
+        </div>
         <ul class="checks"><li>Agendamento online</li><li>Painel para mudar horários e preços</li><li>Botão de WhatsApp</li><li>Feito para o celular</li></ul>
         <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
       <div class="plan">
         <h3>Pedidos pelo site</h3>
         <p class="d">Cardápio, vitrine ou delivery, com pedido organizado.</p>
-        <div class="price"><small class="from">a partir de</small>R$ 1.990</div>
-        <p class="parc">ou 12x de R$ 199 no cartão <span>(total R$&nbsp;2.388)</span></p>
-        <p class="mens">+ R$ 149,90/mês opcional para manter o site no ar</p>
+        <div class="pricebox">
+          <p class="ref">Delivery próprio no mercado: R$ 1.200 a R$ 7.000</p>
+          <div class="price"><small class="from">a partir de</small>R$ 1.990</div>
+          <p class="parc">ou em até 12x de R$ 199</p>
+        </div>
         <ul class="checks"><li>Carrinho de pedidos</li><li>Painel de pedidos</li><li>Cardápio ou catálogo</li><li>Botão de WhatsApp</li></ul>
         <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
     </div>
-    <p class="note" style="margin-top:14px">À vista no Pix ou parcelado no cartão, com os juros da maquininha já no valor da parcela. A mensalidade é opcional.</p>
+    <div class="upkeep" data-in>
+      <h3>Como funciona manter o site no ar</h3>
+      <p class="ul">Depois que o site fica pronto, você escolhe como quer seguir. A mensalidade não é obrigatória.</p>
+      <div class="opts">
+        <div class="opt"><span class="tag">Opção 1</span><h4>Eu cuido de tudo para você</h4><p class="v">R$ 49,90, R$ 99,90 ou R$ 149,90 por mês, conforme o site</p>
+          <ul class="checks"><li>Hospedagem e certificado de segurança</li><li>Monitoramento e correção de falhas técnicas</li><li>Backups automáticos nos sites com sistema, quando disponível</li><li>Suporte técnico direto comigo pelo WhatsApp</li></ul>
+          <p class="f">Para quem quer focar só no próprio negócio.</p></div>
+        <div class="opt"><span class="tag gray">Opção 2</span><h4>Você cuida por conta própria</h4><p class="v">Sem mensalidade comigo</p>
+          <ul class="checks"><li>Você recebe o código e os acessos do site</li><li>Você configura e paga a hospedagem e o servidor</li><li>Sem o meu acompanhamento técnico</li><li>Se precisar de mim depois, cobro por hora</li></ul>
+          <p class="f">Para quem já tem quem cuide da parte técnica.</p></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">À vista no Pix ou em até 12x no cartão, com os juros da maquininha na parcela; o valor total aparece antes de você pagar. Valores de mercado: preços públicos pesquisados em 2026.</p>
   </div>
 </section>
 
