@@ -627,6 +627,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 <script>
 {
 const reduce = false; /* animações sempre ligadas */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* faixa de segmentos */
@@ -730,7 +731,12 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   const cards = $$('.hcard');
   const fan = [{r:-9,x:-8,y:4},{r:9,x:10,y:-2},{r:-3,x:0,y:0}];
   gsap.set(cards,{rotate:0,xPercent:0,yPercent:30,opacity:0,scale:.9});
-  gsap.to(cards,{rotate:i=>fan[i].r,xPercent:i=>fan[i].x,yPercent:i=>fan[i].y,opacity:1,scale:1,duration:1.2,stagger:.12,ease:'power4.out',delay:.3});
+  /* a entrada só roda com a página no topo; se a pessoa já começar a rolar, ela termina na hora para não brigar com o voo */
+  const atTop = scrollY < 40 && !location.hash;
+  const intro = atTop ? gsap.to(cards,{rotate:i=>fan[i].r,xPercent:i=>fan[i].x,yPercent:i=>fan[i].y,opacity:1,scale:1,duration:1.2,stagger:.12,ease:'power4.out',delay:.3})
+                      : gsap.set(cards,{rotate:i=>fan[i].r,xPercent:i=>fan[i].x,yPercent:i=>fan[i].y,opacity:1,scale:1});
+  const endIntro = () => { if (intro && intro.isActive && intro.isActive()) { intro.progress(1); const t = fly.progress(); fly.progress(t ? 0 : 1).progress(t); } };
+  addEventListener('wheel', endIntro, {passive:true}); addEventListener('touchmove', endIntro, {passive:true});
   /* os cartões do topo descem voando e viram os cartões de "Últimos projetos" */
   const targets = [...document.querySelectorAll('.grid2 .proj .img')];
   const map = [1, 2, 0];                 /* esmalteria→2º, marca→3º, barbearia→1º */
@@ -745,7 +751,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     {rotate:fan[i].r, xPercent:fan[i].x, yPercent:fan[i].y, x:0, y:0, scaleX:1, scaleY:1},
     {rotate:0, xPercent:0, yPercent:0, x:() => delta(i,'x'), y:() => delta(i,'y'), scaleX:() => delta(i,'sx'), scaleY:() => delta(i,'sy'),
      ease:'power1.inOut', duration:.9, immediateRender:false}, i * .04));
-  fly.to(cards, {opacity:0, duration:.08}, .92).fromTo(tCv, {opacity:0}, {opacity:1, duration:.08, immediateRender:false}, .92);
+  fly.fromTo(cards, {opacity:1}, {opacity:0, duration:.08, immediateRender:false}, .92).fromTo(tCv, {opacity:0}, {opacity:1, duration:.08, immediateRender:false}, .92);
   fly.fromTo('.grid2 .ptag',{opacity:0,y:8},{opacity:1,y:0,duration:.08,immediateRender:false},.92);
   /* ícones de "Com o que eu trabalho" aparecem um por um, do desfocado e cinza para o nítido e preto */
   gsap.fromTo('.tiles .tile',{opacity:0,scale:.85,filter:'blur(8px)',color:'#B5B5B5'},{opacity:1,scale:1,filter:'blur(0px)',color:'#0A0A0A',duration:.7,stagger:.09,ease:'power3.out',clearProps:'filter,transform',scrollTrigger:{trigger:'.tiles',start:'top 90%'}});
