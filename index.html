@@ -178,6 +178,8 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .proj .meta span{font-size:13px;color:var(--gray2);white-space:nowrap}
 .empty{background:repeating-linear-gradient(135deg,#EDEDED 0 14px,#F3F3F3 14px 28px);align-items:center;justify-content:center;text-align:center;color:var(--gray2);font:600 20px/1.2 "Inter Tight",system-ui,sans-serif}
 .cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:rgba(255,255,255,.28);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.45);color:#0A0A0A;font:600 13px "Inter",system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+.grid2 .nail p{visibility:hidden}
+.ptag{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.9);color:#0A0A0A;font:600 12px "Inter",system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
 .proj .meta .vp{display:inline-flex;align-items:center;gap:5px;color:var(--gray2);transition:color .25s}
 .proj .meta .vp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 a.proj:hover .meta .vp{color:var(--ink)}a.proj:hover .meta .vp svg{transform:translate(2px,-2px)}
@@ -192,8 +194,8 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
     <div class="grid2">
       <div class="proj"><div class="img"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div></div>
         <div class="meta"><div><b>Barbearia com agendamento</b><small>Site · Agendamento online</small></div><span>Projeto real</span></div></div>
-      <div class="proj"><div class="img"><div class="cv nail"><div class="top">Esmalteria Rosé <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div></div>
-        <div class="meta"><div><b>Esmalteria</b><small>Site · Demonstração</small></div><span>Conceito</span></div></div>
+      <a class="proj" href="#projetos" data-demo="" data-cursor="Ver projeto"><div class="img"><div class="cv nail"><div class="top">Esmalteria Rosé <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
+        <div class="meta"><div><b>Esmalteria Rosé</b><small>Site · Agendamento · Galeria</small></div><span class="vp"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>Ver projeto</span></div></a>
       <div class="proj"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
         <div class="meta"><div><b>Leal Web</b><small>Marca · Logo · Animação</small></div><span>Minha marca</span></div></div>
       <a class="proj" data-cursor="Fale comigo" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty">O seu negócio<br>pode ser o próximo.</div></div>
@@ -680,13 +682,14 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   const cardBox = c => { const st = box(document.getElementById('stack')); return {x:st.x + c.offsetLeft, y:st.y + c.offsetTop, w:c.offsetWidth, h:c.offsetHeight}; };
   const delta = (i, k) => { const a = cardBox(cards[i]), b = box(targets[map[i]]);
     return k==='x' ? (b.x + b.w/2) - (a.x + a.w/2) : k==='y' ? (b.y + b.h/2) - (a.y + a.h/2) : k==='sx' ? b.w/a.w : b.h/a.h; };
-  gsap.set(tCv, {opacity:0});
+  gsap.set(tCv, {opacity:0}); gsap.set('.grid2 .ptag',{opacity:0});
   const fly = gsap.timeline({scrollTrigger:{trigger:'.hero', start:'top top', endTrigger:'.grid2', end:'top 25%', scrub:1, invalidateOnRefresh:true}});
   cards.forEach((c, i) => fly.fromTo(c,
     {rotate:fan[i].r, xPercent:fan[i].x, yPercent:fan[i].y, x:0, y:0, scaleX:1, scaleY:1},
     {rotate:0, xPercent:0, yPercent:0, x:() => delta(i,'x'), y:() => delta(i,'y'), scaleX:() => delta(i,'sx'), scaleY:() => delta(i,'sy'),
      ease:'power1.inOut', duration:.9, immediateRender:false}, i * .04));
   fly.to(cards, {opacity:0, duration:.08}, .92).fromTo(tCv, {opacity:0}, {opacity:1, duration:.08, immediateRender:false}, .92);
+  fly.fromTo('.grid2 .ptag',{opacity:0,y:8},{opacity:1,y:0,duration:.08,immediateRender:false},.92);
 
   /* serviços acendem um por um */
   gsap.from('#slist li',{x:40,opacity:0,stagger:.1,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#slist',start:'top 80%'}});
