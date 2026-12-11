@@ -267,8 +267,8 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
   <div class="wrap svc">
     <div class="left">
       <h2 class="h2" data-blur><span class="g">Serviços que</span><br>fazem seu negócio crescer.</h2>
-      <div class="stackt" data-in><h4>Com o que eu trabalho</h4>
         <div class="tiles"><span class="tile" data-tip="HTML">HTML</span><span class="tile" data-tip="CSS">CSS</span><span class="tile" data-tip="JavaScript">JS</span><span class="tile" data-tip="GSAP (animações)">GS</span><span class="tile" data-tip="Supabase (agendamentos)">SB</span><span class="tile" data-tip="GitHub">GH</span><span class="tile" data-tip="Claude (IA)">AI</span></div></div>
+      <div class="stackt"><h4 data-in>Com o que eu trabalho</h4>
     </div>
     <ul class="slist" id="slist">
       <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg></span>Sites completos</li>
@@ -748,6 +748,8 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
      ease:'power1.inOut', duration:.9, immediateRender:false}, i * .04));
   fly.to(cards, {opacity:0, duration:.08}, .92).fromTo(tCv, {opacity:0}, {opacity:1, duration:.08, immediateRender:false}, .92);
   fly.fromTo('.grid2 .ptag',{opacity:0,y:8},{opacity:1,y:0,duration:.08,immediateRender:false},.92);
+  /* ícones de "Com o que eu trabalho" aparecem um por um, do desfocado e cinza para o nítido e preto */
+  gsap.fromTo('.tiles .tile',{opacity:0,scale:.85,filter:'blur(8px)',color:'#B5B5B5'},{opacity:1,scale:1,filter:'blur(0px)',color:'#0A0A0A',duration:.7,stagger:.09,ease:'power3.out',clearProps:'filter,transform',scrollTrigger:{trigger:'.tiles',start:'top 90%'}});
 
   /* serviços acendem um por um */
   gsap.from('#slist li',{x:40,opacity:0,stagger:.1,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#slist',start:'top 80%'}});
