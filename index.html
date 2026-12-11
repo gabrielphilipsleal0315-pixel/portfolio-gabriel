@@ -167,7 +167,15 @@ p{margin:0}a{color:inherit;text-decoration:none}
 
 <!-- ============ PROJETOS ============ -->
 <style>
-.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px;position:relative}
+#projetos{z-index:auto}
+/* letras de vidro: onde o card passa por trás do título, a letra vira vidro fosco */
+.glassT{position:absolute;left:0;top:0;z-index:4;pointer-events:none;clip-path:url(#gText);-webkit-clip-path:url(#gText);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 55%,rgba(255,255,255,.3));backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.45);-webkit-backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.45)}
+/* no Chrome/Edge a letra também entorta o que está atrás, como uma lente */
+@supports (backdrop-filter:url(#x)) and (not (-webkit-touch-callout:none)){.glassT{backdrop-filter:url(#gLens) blur(2px) saturate(1.9) brightness(1.45)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glassT{background:rgba(255,255,255,.55)}}
+.glassS{position:absolute;left:0;top:0;z-index:5;overflow:visible;pointer-events:none}
+.glassS #gStroke{fill:none;stroke:url(#gEdge);stroke-width:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .proj{display:block}a.proj{cursor:none}
 .proj .img{position:relative;aspect-ratio:1.18;border-radius:18px;overflow:hidden;background:#ddd}
@@ -217,7 +225,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 </style>
 <section class="sec" id="projetos">
   <div class="wrap">
-    <div class="proj-head"><h2 class="h2" data-blur>Últimos projetos</h2></div>
+    <div class="proj-head"><h2 class="h2" data-blur>Últimos projetos</h2><div class="glassT" id="glassT" aria-hidden="true"></div><svg class="glassS" id="glassS" aria-hidden="true"><defs><linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><filter id="gLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="gCards" clipPathUnits="userSpaceOnUse"><path id="gCardsP" d=""/></clipPath><clipPath id="gText" clipPathUnits="userSpaceOnUse"><text id="gTextT" clip-path="url(#gCards)">Últimos projetos</text></clipPath></defs><text id="gStroke" clip-path="url(#gCards)">Últimos projetos</text></svg></div>
     <div class="grid2">
       <div class="proj"><div class="img"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div></div>
         <div class="meta"><div><b>Barbearia com agendamento</b><small>Site · Agendamento online</small></div><span>Projeto real</span></div></div>
@@ -783,6 +791,32 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     .fromTo('#flRing',{attr:{r:120},opacity:.7},{attr:{r:270},opacity:0,duration:.9,ease:'power2.out'},.7)
     .to(tris,{x:(i)=>200+Math.cos(i/9*6.283+.4)*(190+(i%3)*30),y:(i)=>214+Math.sin(i/9*6.283+.4)*(170+(i%2)*30),rotate:()=>gsap.utils.random(-180,180),opacity:1,duration:.5,ease:'power3.out'},.72)
     .to(tris,{opacity:0,scale:.4,duration:.6},1.1);
+  /* letras de vidro: o recorte acompanha os cards que passam por trás do título */
+  (() => {
+    const h2 = $('#projetos .proj-head h2'), gT = $('#glassT'), gS = $('#glassS'), P = $('#gCardsP'), texts = [$('#gTextT'), $('#gStroke')];
+    const fit = () => {
+      const cs = getComputedStyle(h2), r = h2.getBoundingClientRect();
+      const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      h2.appendChild(pr); const base = pr.getBoundingClientRect().top - r.top; pr.remove();
+      [gT, gS].forEach(e => { e.style.width = r.width + 'px'; e.style.height = r.height + 'px'; });
+      gS.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`); gS.setAttribute('width', r.width); gS.setAttribute('height', r.height);
+      texts.forEach(t => { t.setAttribute('x', 0); t.setAttribute('y', base);
+        t.style.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; t.style.letterSpacing = cs.letterSpacing; });
+    };
+    const stack = $('#stack');
+    const draw = () => {
+      const g = gT.getBoundingClientRect(), st = stack.getBoundingClientRect(); let d = '';
+      cards.forEach(c => { if (+getComputedStyle(c).opacity < .05) return;
+        const w = c.offsetWidth, h = c.offsetHeight, ox = st.left + c.offsetLeft + w/2, oy = st.top + c.offsetTop + h/2;
+        const m = new DOMMatrix(getComputedStyle(c).transform);
+        const pts = [[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([x,y]) => { const q = m.transformPoint({x,y}); return [(q.x + ox - g.left).toFixed(1), (q.y + oy - g.top).toFixed(1)]; });
+        d += `M${pts[0]}L${pts[1]}L${pts[2]}L${pts[3]}Z`; });
+      if (P.getAttribute('d') !== d) P.setAttribute('d', d || 'M0 0Z');
+    };
+    fit(); draw(); ScrollTrigger.addEventListener('refresh', () => { fit(); draw(); });
+    if (document.fonts) document.fonts.ready.then(() => { fit(); draw(); });
+    gsap.ticker.add(() => { const r = h2.getBoundingClientRect(); if (r.bottom > -50 && r.top < innerHeight + 50) draw(); });
+  })();
   ScrollTrigger.create({trigger:'#flogo',start:'top 85%',onEnter:()=>logoTl.restart(),onEnterBack:()=>logoTl.restart()});
   document.getElementById('flogo').addEventListener('pointerenter',()=>{ if(!logoTl.isActive()) logoTl.restart() });
 
