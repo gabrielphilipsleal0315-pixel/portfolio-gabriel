@@ -348,9 +348,11 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .opt{position:relative;background:#F3F3F3;border-radius:18px;padding:26px}
 .opt h4{font-size:20px;letter-spacing:-.01em;margin-top:34px}
-.opt .v{font-size:14px;font-weight:600;margin-top:6px}
+.opt .v{font-size:14px;font-weight:600;margin-top:10px}
+.opt .v,.opt .vbig{min-height:58px;display:flex;flex-direction:column;justify-content:flex-end}
 .opt .checks{grid-template-columns:minmax(0,1fr);gap:10px;margin:18px 0 16px}
 .opt .f{font-size:13px;color:var(--gray2)}
+.opt .vbig{margin-top:10px;line-height:1}.opt .vbig small{display:block;font-size:13px;font-weight:600;color:#035A7A;margin-bottom:4px}.opt .vbig b{font:700 clamp(30px,3vw,38px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.03em}.opt .vbig b span{font-size:15px;font-weight:600;color:var(--gray2);letter-spacing:0;margin-left:2px}
 @media(max-width:900px){.plans,.opts{grid-template-columns:minmax(0,1fr)}.plan .d{min-height:0}.plan:not(.rec) h3{margin-top:0}.upkeep{padding:22px}}
 
 .prow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px}
@@ -414,12 +416,12 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
       <h3>Como funciona manter o site no ar</h3>
       <p class="ul">Depois que o site fica pronto, você escolhe como quer seguir. A mensalidade não é obrigatória.</p>
       <div class="opts">
-        <div class="opt"><span class="tag">Opção 1</span><h4>Eu cuido de tudo para você</h4><p class="v">R$ 49,90, R$ 99,90 ou R$ 149,90 por mês, conforme o site</p>
-          <ul class="checks"><li>Hospedagem e certificado de segurança</li><li>Monitoramento e correção de falhas técnicas</li><li>Backups automáticos nos sites com sistema, quando disponível</li><li>Suporte técnico direto comigo pelo WhatsApp</li></ul>
-          <p class="f">Para quem quer focar só no próprio negócio.</p></div>
-        <div class="opt"><span class="tag gray">Opção 2</span><h4>Você cuida por conta própria</h4><p class="v">Sem mensalidade comigo</p>
-          <ul class="checks"><li>Você recebe o código e os acessos do site</li><li>Você configura e paga a hospedagem e o servidor</li><li>Sem o meu acompanhamento técnico</li><li>Se precisar de mim depois, cobro por hora</li></ul>
-          <p class="f">Para quem já tem quem cuide da parte técnica.</p></div>
+        <div class="opt"><span class="tag gray">Opção 1</span><h4>Você cuida por conta própria</h4><p class="v">Sem mensalidade comigo</p>
+          <ul class="checks"><li>Entrega do código e dos acessos</li><li>Hospedagem e servidor por sua conta</li><li>Sem acompanhamento contínuo incluído</li><li>Ajustes ou suporte pontual cobrados à parte</li></ul>
+          <p class="f">Ideal para quem já gerencia a parte técnica.</p></div>
+        <div class="opt"><span class="tag">Opção 2</span><h4>Eu cuido de tudo para você</h4><div class="vbig"><small>a partir de</small><b>R$ 49,90<span>/mês</span></b></div>
+          <ul class="checks"><li>Hospedagem e site sempre no ar</li><li>Correção de falhas e atualizações básicas</li><li>Backups nos sites com sistema</li><li>Suporte direto comigo pelo WhatsApp</li></ul>
+          <p class="f">Ideal para focar só no seu negócio.</p></div>
       </div>
     </div>
     <p class="note" style="margin-top:14px">À vista no Pix ou em até 12x no cartão, com os juros da maquininha na parcela; o valor total aparece antes de você pagar.</p>
