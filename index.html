@@ -196,6 +196,14 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 a.proj:hover .vp .ar svg:first-child{transform:translate(120%,-120%)}
 a.proj:hover .vp .ar svg:last-child{transform:none;transition-delay:.06s}
 a.proj:hover .meta .vp{color:var(--ink)}
+a.proj.nocur{cursor:pointer}
+.cv.empty{flex-direction:column;gap:18px}
+.cv.empty .et{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wabtn{display:inline-flex;align-items:center;gap:8px;background:#0A0A0A;color:#fff;font:600 14px "Inter",system-ui,sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.wabtn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+a.proj:hover .wabtn,a.proj:focus-visible .wabtn{opacity:1;transform:none}
+a.proj:hover .cv.empty .et{transform:translateY(-6px)}
+@media (hover:none){.wabtn{opacity:1;transform:none}}
 a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
 /* prévia do projeto */
 .pv{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -238,7 +246,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
         <div class="meta"><div><b>Esmalteria Rosé</b><small>Site · Agendamento · Galeria</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
       <a class="proj" href="#projetos" data-demo="" data-tipo="Minha marca" data-cursor="Ver projeto"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
         <div class="meta"><div><b>Leal Web</b><small>Minha marca · Logo · Animação</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
-      <a class="proj" data-cursor="Fale comigo" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty">O seu negócio<br>pode ser o próximo.</div></div>
+      <a class="proj nocur" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty"><span class="et">O seu negócio<br>pode ser o próximo.</span><span class="wabtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Chamar no WhatsApp</span></div></div>
         <div class="meta"><div><b>Seu site aqui</b><small>Vaga aberta</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Fale comigo</span></div></a>
     </div>
     <p class="note" style="margin-top:16px">Nomes e telas dos projetos são exemplos; o cliente real só aparece com autorização.</p>
@@ -662,7 +670,7 @@ setInterval(()=>{ wi=(wi+1)%words.length;
 const cur = $('#cursor');
 if (matchMedia('(hover:hover)').matches) {
   addEventListener('pointermove',e=>{ cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px' });
-  $$('a.proj').forEach(p=>{ p.addEventListener('pointerenter',()=>{ cur.textContent=p.dataset.cursor||'Ver projeto'; cur.classList.add('on') }); p.addEventListener('pointerleave',()=>cur.classList.remove('on')) });
+  $$('a.proj:not(.nocur)').forEach(p=>{ p.addEventListener('pointerenter',()=>{ cur.textContent=p.dataset.cursor||'Ver projeto'; cur.classList.add('on') }); p.addEventListener('pointerleave',()=>cur.classList.remove('on')) });
 }
 
 /* vídeo do "Sobre mim": toca só quando está na tela */
