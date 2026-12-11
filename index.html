@@ -189,8 +189,13 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .grid2 .nail p{visibility:hidden}
 .ptag{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.9);color:#0A0A0A;font:600 12px "Inter",system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
 .proj .meta .vp{display:inline-flex;align-items:center;gap:5px;color:var(--gray2);transition:color .25s}
-.proj .meta .vp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-a.proj:hover .meta .vp{color:var(--ink)}a.proj:hover .meta .vp svg{transform:translate(2px,-2px)}
+/* seta que sai pela direita e volta pela esquerda a cada passada do mouse */
+.vp .ar{position:relative;display:inline-block;width:14px;height:14px;overflow:hidden;flex:none}
+.vp .ar svg{position:absolute;inset:0;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.vp .ar svg:last-child{transform:translate(-120%,120%)}
+a.proj:hover .vp .ar svg:first-child{transform:translate(120%,-120%)}
+a.proj:hover .vp .ar svg:last-child{transform:none;transition-delay:.06s}
+a.proj:hover .meta .vp{color:var(--ink)}
 a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
 /* prévia do projeto */
 .pv{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -227,14 +232,14 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
   <div class="wrap">
     <div class="proj-head"><h2 class="h2" data-blur>Últimos projetos</h2><div class="glassT" id="glassT" aria-hidden="true"></div><svg class="glassS" id="glassS" aria-hidden="true"><defs><linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><filter id="gLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="gCards" clipPathUnits="userSpaceOnUse"><path id="gCardsP" d=""/></clipPath><clipPath id="gText" clipPathUnits="userSpaceOnUse"><text id="gTextT" clip-path="url(#gCards)">Últimos projetos</text></clipPath></defs><text id="gStroke" clip-path="url(#gCards)">Últimos projetos</text></svg></div>
     <div class="grid2">
-      <div class="proj"><div class="img"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div></div>
-        <div class="meta"><div><b>Barbearia com agendamento</b><small>Site · Agendamento online</small></div><span>Projeto real</span></div></div>
-      <a class="proj" href="#projetos" data-demo="" data-cursor="Ver projeto"><div class="img"><div class="cv nail"><div class="top">Esmalteria Rosé <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
-        <div class="meta"><div><b>Esmalteria Rosé</b><small>Site · Agendamento · Galeria</small></div><span class="vp"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>Ver projeto</span></div></a>
-      <div class="proj"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
-        <div class="meta"><div><b>Leal Web</b><small>Marca · Logo · Animação</small></div><span>Minha marca</span></div></div>
+      <a class="proj" href="#projetos" data-demo="" data-tipo="Projeto real" data-cursor="Ver projeto"><div class="img"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div></div>
+        <div class="meta"><div><b>Barbearia com agendamento</b><small>Projeto real · Site · Agendamento online</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
+      <a class="proj" href="#projetos" data-demo="" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv nail"><div class="top">Esmalteria Rosé <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
+        <div class="meta"><div><b>Esmalteria Rosé</b><small>Site · Agendamento · Galeria</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
+      <a class="proj" href="#projetos" data-demo="" data-tipo="Minha marca" data-cursor="Ver projeto"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
+        <div class="meta"><div><b>Leal Web</b><small>Minha marca · Logo · Animação</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
       <a class="proj" data-cursor="Fale comigo" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty">O seu negócio<br>pode ser o próximo.</div></div>
-        <div class="meta"><div><b>Seu site aqui</b><small>Vaga aberta</small></div><span class="vp"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>Fale comigo</span></div></a>
+        <div class="meta"><div><b>Seu site aqui</b><small>Vaga aberta</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Fale comigo</span></div></a>
     </div>
     <p class="note" style="margin-top:16px">Nomes e telas dos projetos são exemplos; o cliente real só aparece com autorização.</p>
   </div>
@@ -682,7 +687,15 @@ function openPv(href){ lastFocus = document.activeElement; const has = !!href; p
   pv.classList.add('on'); pv.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; if (window.__lenis) window.__lenis.stop(); cur.classList.remove('on'); $('#pvX').focus(); }
 function closePv(){ pv.classList.remove('on'); pv.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; if (window.__lenis) window.__lenis.start(); if (lastFocus) lastFocus.focus(); }
 pvF.addEventListener('load',()=>{ pvF.classList.add('ready'); try{ pvF.contentWindow.addEventListener('keydown',e=>{ if(e.key==='Escape') closePv() }) }catch(_){} });
-$$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); openPv(a.dataset.demo) }));
+/* a página do projeto mostra as informações do card que foi clicado */
+const fillPv = a => {
+  const name = a.querySelector('.meta b').textContent, tipo = a.dataset.tipo || '';
+  const parts = a.querySelector('.meta small').textContent.split('·').map(t=>t.trim()).filter(t=>t && t.toLowerCase()!==tipo.toLowerCase().split(' /')[0].toLowerCase());
+  $('#pvT').textContent = name;
+  $('#pv .facts').innerHTML = (tipo ? `<span>Tipo<b>${tipo}</b></span>` : '') + '<span>Ano<b>2026</b></span>';
+  $('#pv .scope').innerHTML = parts.map(t=>`<span>${t}</span>`).join('');
+};
+$$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); fillPv(a); openPv(a.dataset.demo) }));
 $('#pvX').addEventListener('click',closePv);
 pv.addEventListener('click',e=>{ if (e.target===pv) closePv() });
 addEventListener('keydown',e=>{ if (e.key==='Escape' && pv.classList.contains('on')) closePv() });
