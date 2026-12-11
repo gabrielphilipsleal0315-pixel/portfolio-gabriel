@@ -328,9 +328,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 
 <!-- ============ PREÇOS ============ -->
 <style>
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:40px 0 44px}
-.steps3 b{display:flex;gap:8px;align-items:center;font:600 15px "Inter Tight",system-ui,sans-serif}.steps3 b svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
-.steps3 p{color:var(--gray2);font-size:14px;margin-top:6px}
+.psub{color:var(--gray2);font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:600px;margin:18px 0 44px}
 .pbox{background:#EDEDED;border-radius:24px;padding:8px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .plan{background:#fff;border-radius:18px;padding:26px;position:relative;display:flex;flex-direction:column}
@@ -373,17 +371,13 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 .single ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:13px}.single li::before{content:"✓ "}
 .single .btn{background:#fff;color:#0A0A0A}
 .single .sp{font:600 22px/1.2 "Inter Tight",system-ui,sans-serif;margin-top:12px;letter-spacing:-.02em}.single .sp small{display:block;font:500 12px "Inter",system-ui,sans-serif;color:#AFAFAF;margin-top:4px;letter-spacing:0}
-@media(max-width:860px){.prow,.single{grid-template-columns:minmax(0,1fr)}.steps3{grid-template-columns:minmax(0,1fr)}.dark{margin:-20px 0 24px}}
+@media(max-width:860px){.prow,.single{grid-template-columns:minmax(0,1fr)}.dark{margin:-20px 0 24px}}
 @media(max-width:480px){.checks{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="precos">
   <div class="wrap">
-    <h2 class="h2" data-blur><span class="g">Preço simples.</span><br>Site que se destaca.</h2>
-    <div class="steps3" data-in>
-      <div><b><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Conversa</b><p>Você me chama no WhatsApp e me conta do seu negócio.</p></div>
-      <div><b><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Proposta</b><p>Eu mostro qual plano serve para você e o valor final.</p></div>
-      <div><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Entrega</b><p>Seu site no ar, com um endereço para você divulgar.</p></div>
-    </div>
+    <h2 class="h2" data-blur>Os sites mais pedidos.</h2>
+    <p class="psub" data-in>Esses três são apenas uma base dos projetos mais comuns. Se precisar de outro formato ou função específica, conversamos e criamos sob medida para você.</p>
     <div class="pbox plans" data-in>
       <div class="plan">
         <h3>Página de apresentação</h3>
