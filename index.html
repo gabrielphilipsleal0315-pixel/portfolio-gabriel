@@ -177,7 +177,7 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .proj .meta b{font:600 17px "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em}.proj .meta small{display:block;color:var(--gray);font-size:13px}
 .proj .meta span{font-size:13px;color:var(--gray2);white-space:nowrap}
 .empty{background:repeating-linear-gradient(135deg,#EDEDED 0 14px,#F3F3F3 14px 28px);align-items:center;justify-content:center;text-align:center;color:var(--gray2);font:600 20px/1.2 "Inter Tight",system-ui,sans-serif}
-.cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:#0A0A0A;color:#fff;font:600 12px "Inter",system-ui,sans-serif;padding:8px 14px;border-radius:999px;transform:translate(-50%,-50%) scale(0);transition:transform .25s;white-space:nowrap}
+.cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:rgba(255,255,255,.28);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.45);color:#0A0A0A;font:600 13px "Inter",system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
 .proj .meta .vp{display:inline-flex;align-items:center;gap:5px;color:var(--gray2);transition:color .25s}
 .proj .meta .vp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 a.proj:hover .meta .vp{color:var(--ink)}a.proj:hover .meta .vp svg{transform:translate(2px,-2px)}
@@ -196,7 +196,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
         <div class="meta"><div><b>Esmalteria</b><small>Site · Demonstração</small></div><span>Conceito</span></div></div>
       <div class="proj"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
         <div class="meta"><div><b>Leal Web</b><small>Marca · Logo · Animação</small></div><span>Minha marca</span></div></div>
-      <a class="proj" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty">O seu negócio<br>pode ser o próximo.</div></div>
+      <a class="proj" data-cursor="Fale comigo" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty">O seu negócio<br>pode ser o próximo.</div></div>
         <div class="meta"><div><b>Seu site aqui</b><small>Vaga aberta</small></div><span class="vp"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>Fale comigo</span></div></a>
     </div>
     <p class="note" style="margin-top:16px">Nomes e telas dos projetos são exemplos; o cliente real só aparece com autorização.</p>
@@ -574,7 +574,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
   <a class="tb" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><g class="typing" stroke="none" fill="currentColor"><circle cx="8.5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="15.5" cy="12" r="1.1"/></g></svg><em>WhatsApp</em></a>
   <a class="tb l" href="mailto:gabrielphilipsleal.0315@gmail.com?subject=Site%20para%20o%20meu%20neg%C3%B3cio" aria-label="E-mail"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path class="flap" d="M3 7l9 6.5L21 7"/></svg><em>E-mail</em></a>
 </div>
-<div class="cursor" id="cursor">Fale comigo</div>
+<div class="cursor" id="cursor">Ver projeto</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -634,7 +634,7 @@ setInterval(()=>{ wi=(wi+1)%words.length;
 const cur = $('#cursor');
 if (matchMedia('(hover:hover)').matches) {
   addEventListener('pointermove',e=>{ cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px' });
-  $$('a.proj').forEach(p=>{ p.addEventListener('pointerenter',()=>cur.classList.add('on')); p.addEventListener('pointerleave',()=>cur.classList.remove('on')) });
+  $$('a.proj').forEach(p=>{ p.addEventListener('pointerenter',()=>{ cur.textContent=p.dataset.cursor||'Ver projeto'; cur.classList.add('on') }); p.addEventListener('pointerleave',()=>cur.classList.remove('on')) });
 }
 
 /* ---------- animações ---------- */
