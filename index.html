@@ -686,7 +686,12 @@ if (pvid && 'IntersectionObserver' in window) new IntersectionObserver(es=>es.fo
 
 /* caixas de preço com a mesma altura no computador */
 const pbs = $$('.plans .pricebox');
-const eqPb = () => { document.documentElement.style.setProperty('--pbh','0px'); const m = Math.max(...pbs.map(e=>e.offsetHeight)); document.documentElement.style.setProperty('--pbh', m+'px'); };
+const eqPb = () => {
+  const desk = matchMedia('(min-width:901px)').matches;
+  // topo do card (título + subtítulo) com a mesma altura, para os preços ficarem na mesma linha
+  const ds = $$('.plans .plan .d'); ds.forEach(d=>d.style.minHeight='');
+  if (desk) { const tops = ds.map(d=>d.offsetTop + d.offsetHeight); const m = Math.max(...tops); ds.forEach((d,i)=>d.style.minHeight = (d.offsetHeight + m - tops[i]) + 'px'); }
+  document.documentElement.style.setProperty('--pbh','0px'); const m = Math.max(...pbs.map(e=>e.offsetHeight)); document.documentElement.style.setProperty('--pbh', m+'px'); };
 if (pbs.length) { eqPb(); addEventListener('resize', eqPb); if (document.fonts) document.fonts.ready.then(eqPb); }
 
 /* prévia navegável do projeto */
