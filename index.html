@@ -745,6 +745,16 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   /* troca instantânea quando o card chega no lugar: nada de card meio transparente */
   fly.fromTo(cards, {opacity:1}, {opacity:0, duration:.005, immediateRender:false}, .995).fromTo(tCv, {opacity:0}, {opacity:1, duration:.005, immediateRender:false}, .995);
   fly.fromTo('.grid2 .ptag',{opacity:0},{opacity:1,duration:.005,immediateRender:false},.995);
+  /* trava de segurança: quem aparece (card voando ou card da grade) depende só de onde a página está,
+     então os cards nunca ficam sumidos, nem se a página for trocada por uma versão nova sem recarregar */
+  const ptags = [...document.querySelectorAll('.grid2 .ptag')];
+  gsap.ticker.add(() => {
+    if (intro && intro.progress && intro.progress() < 1) return;
+    const done = fly.progress() >= .995, a = done ? '0' : '1', b = done ? '1' : '0';
+    cards.forEach(c => { if (c.style.opacity !== a) c.style.opacity = a; });
+    tCv.forEach(c => { if (c.style.opacity !== b) c.style.opacity = b; });
+    ptags.forEach(c => { if (c.style.opacity !== b) c.style.opacity = b; });
+  });
 
   /* ícones de "Com o que eu trabalho" aparecem um por um, do desfocado e cinza para o nítido e preto */
   gsap.fromTo('.tiles .tile',{opacity:0,scale:.85,filter:'blur(8px)',color:'#B5B5B5'},{opacity:1,scale:1,filter:'blur(0px)',color:'#0A0A0A',duration:.7,stagger:.09,ease:'power3.out',clearProps:'filter,transform',scrollTrigger:{trigger:'.tiles',start:'top 90%'}});
