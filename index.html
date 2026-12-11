@@ -335,8 +335,9 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 .plan .tag,.upkeep .tag{position:absolute;top:22px;left:26px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#E3F5FC;color:#035A7A}
 .upkeep .tag.gray{background:#EDEDED;color:#3A3A3A}
 .plan h3{font-size:24px;letter-spacing:-.02em;margin-top:34px}
-.plan .d{color:var(--gray2);font-size:14px;margin:8px 0 18px;min-height:42px}
-.pricebox{background:#F3F3F3;border-radius:14px;padding:16px 18px}
+.plan .d{color:var(--gray2);font-size:14px;margin:8px 0 18px;min-height:4.6em}
+.pricebox{background:#F3F3F3;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:901px){.plans .pricebox{min-height:var(--pbh,0px)}}
 .pricebox .ref{font-size:12px;color:var(--gray2);margin-bottom:6px}
 .plan .price{font-size:clamp(34px,3.4vw,44px);font-weight:700;white-space:nowrap}.plan .price .from{display:block;font:500 13px "Inter",system-ui,sans-serif;color:var(--gray2);margin:0 0 2px;letter-spacing:0}
 .plan .parc{font-size:15px;font-weight:600;margin-top:6px}
@@ -379,18 +380,17 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
     <h2 class="h2" data-blur>Os sites mais pedidos.</h2>
     <p class="psub" data-in>Esses três são apenas uma base dos projetos mais comuns. Se precisar de outro formato ou função específica, conversamos e criamos sob medida para você.</p>
     <div class="pbox plans" data-in>
-      <div class="plan">
+      <div class="plan rec"><span class="tag">Mais pedido</span>
         <h3>Página de apresentação</h3>
-        <p class="d">Uma página com até 15 produtos ou serviços.</p>
+        <p class="d">Página completa para apresentar seus serviços, gerar confiança e fechar vendas.</p>
         <div class="pricebox">
-          <p class="ref">No mercado: R$ 500 a R$ 3.000 com freelancer</p>
           <div class="price"><small class="from" aria-hidden="true" style="visibility:hidden">a partir de</small>R$ 490</div>
           <p class="parc">ou em até 12x de R$ 49</p>
         </div>
-        <ul class="checks"><li>Botão de WhatsApp</li><li>Mapa e endereço</li><li>Feito para o celular</li><li>Preparado para o Google</li></ul>
+        <ul class="checks"><li>Botão de WhatsApp e redes sociais</li><li>Mapa e endereço</li><li>Adaptado para qualquer tela</li><li>Preparado para o Google</li></ul>
         <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span class="av"><svg><use href="#lw"/></svg></span>Pedir orçamento</a>
       </div>
-      <div class="plan rec"><span class="tag">Recomendado</span>
+      <div class="plan">
         <h3>Agendamento online</h3>
         <p class="d">Seu cliente escolhe o serviço, o dia e o horário pelo site.</p>
         <div class="pricebox">
@@ -684,6 +684,11 @@ if (matchMedia('(hover:hover)').matches) {
 /* vídeo do "Sobre mim": toca só quando está na tela */
 const pvid = $('#pvid');
 if (pvid && 'IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { const p = pvid.play(); if (p && p.catch) p.catch(()=>{}); } else pvid.pause(); }),{threshold:.15}).observe(pvid);
+
+/* caixas de preço com a mesma altura no computador */
+const pbs = $$('.plans .pricebox');
+const eqPb = () => { document.documentElement.style.setProperty('--pbh','0px'); const m = Math.max(...pbs.map(e=>e.offsetHeight)); document.documentElement.style.setProperty('--pbh', m+'px'); };
+if (pbs.length) { eqPb(); addEventListener('resize', eqPb); if (document.fonts) document.fonts.ready.then(eqPb); }
 
 /* prévia navegável do projeto */
 const pv = $('#pv'), pvF = $('#pvF');
