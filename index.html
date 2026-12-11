@@ -687,6 +687,10 @@ if (matchMedia('(hover:hover)').matches) {
   $$('a.proj').forEach(p=>{ p.addEventListener('pointerenter',()=>{ cur.textContent=p.dataset.cursor||'Ver projeto'; cur.classList.add('on') }); p.addEventListener('pointerleave',()=>cur.classList.remove('on')) });
 }
 
+/* vídeo do "Sobre mim": toca só quando está na tela */
+const pvid = $('#pvid');
+if (pvid && 'IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { const p = pvid.play(); if (p && p.catch) p.catch(()=>{}); } else pvid.pause(); }),{threshold:.15}).observe(pvid);
+
 /* prévia navegável do projeto */
 const pv = $('#pv'), pvF = $('#pvF');
 let lastFocus = null;
