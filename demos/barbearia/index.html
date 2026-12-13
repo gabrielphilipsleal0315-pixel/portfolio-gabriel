@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia Leal Web · Modelo demonstrativo</title>
+<meta name="description" content="Modelo demonstrativo de site para barbearia com agendamento online, criado por Leal Web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--bg2:#161719;--card:#1B1C1E;--line:#2F3032;--paper:#F7F7F7;--muted:#C5C5C5;--gold:#D81624;--gold2:#EE1C2A;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+h1{font-size:clamp(58px,9vw,138px)}
+h2{font-size:clamp(44px,6vw,84px)}
+h2 span,h1 .gd{color:var(--gold)}
+h1 .gd{font-style:normal}
+.lead{font-size:18px;color:var(--muted);max-width:30em}
+
+/* foto que ainda não chegou */
+.slot{position:relative;background:repeating-linear-gradient(135deg,#18191B 0 14px,#1D1E20 14px 28px);overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot .tag{position:absolute;inset:auto 12px 12px auto;background:#0009;border:1px dashed #D8162499;color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+.slot.ok .tag{display:none}
+
+.demo{background:#000;color:#C5C5C5;border-bottom:1px solid #2C2D30;text-align:center;font-size:13px;font-weight:600;padding:8px 16px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(17,18,20,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;line-height:1}
+.brand img{width:36px;height:36px;transition:transform .6s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.brand b{font:400 22px Anton,sans-serif;letter-spacing:.04em}
+.brand b small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.32em;color:var(--gold);margin-top:5px}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{position:relative;padding:4px 0;color:#E2E2E2}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--gold);color:#fff;padding:15px 26px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 30px #D8162440}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px #F7F7F755}
+.btn.ghost:hover{background:#F7F7F70f}
+.btn svg{width:18px;height:18px}
+.top .btn{padding:11px 20px;font-size:14px}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 112px);display:flex;align-items:flex-end;margin-top:-78px;padding-top:78px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;z-index:-2}
+.hero .bgimg.slot{background:radial-gradient(60% 60% at 70% 30%,#2a1416,transparent),repeating-linear-gradient(135deg,#161719 0 16px,#1A1B1D 16px 32px)}
+.hero .bgimg img{object-position:60% 30%;transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.loaded .hero .bgimg img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111214d9 0%,#11121499 40%,#11121400 75%),linear-gradient(180deg,#11121499 0%,#11121422 35%,#111214ee 85%,var(--bg) 100%)}
+.hero .wrap{padding:120px 0 70px}
+.hero .lead{margin:28px 0 36px;color:#D6D6D6}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:56px;padding-top:26px;border-top:1px solid #F7F7F722}
+.facts div{font-size:14px;color:var(--muted)}
+.facts b{display:block;font:400 30px Anton,sans-serif;color:var(--paper);letter-spacing:.02em}
+.hero .bgimg .tag{top:96px;right:24px;bottom:auto;left:auto}
+
+/* letras do título entram uma a uma */
+.split .w{display:inline-block;white-space:nowrap}
+.split .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.split .ln{display:block;overflow:hidden;padding:.14em 0 .04em;margin-top:-.14em}
+.loaded .split .ch{transform:none;opacity:1}
+.in{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.loaded .in{opacity:1;transform:none;filter:none}
+
+/* faixa */
+.strip{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.track{display:flex;width:max-content;animation:roll 32s linear infinite}
+.track span{display:flex;align-items:center;gap:40px;padding-right:40px;font:400 30px Anton,sans-serif;text-transform:uppercase;white-space:nowrap;color:#1B1C1E;-webkit-text-stroke:1px #6B6D70}
+.track span::after{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+.sec{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.head .lead{margin:0;max-width:24em}
+
+/* serviços */
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:26px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .35s var(--ease)}
+.svc:hover{padding-left:12px}
+.svc h3{font-size:28px;letter-spacing:.02em}
+.svc p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.svc .dots{flex:1;border-bottom:1px dotted #4A4B4E;transform:translateY(-6px)}
+.svc .pr{font:400 28px Anton,sans-serif;color:var(--gold);white-space:nowrap}
+.svc .pr small{display:block;font:500 12px Inter,sans-serif;color:var(--muted);text-align:right}
+.small{font-size:14px;color:var(--muted);margin-top:26px}
+
+/* agendamento */
+.book{background:var(--bg2);border-block:1px solid var(--line)}
+.booker{display:grid;grid-template-columns:1.25fr .75fr;gap:26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.step{margin-bottom:28px}
+.step:last-child{margin-bottom:0}
+.step h4{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:15px;font-weight:600}
+.step h4 i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#D8162426;color:var(--gold);font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#242527;border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;transition:.25s}
+.chip:hover{border-color:#D8162499}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.chip:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.days .chip{display:flex;flex-direction:column;align-items:center;min-width:64px;line-height:1.2}
+.days .chip b{font:400 22px Anton,sans-serif}
+.days .chip small{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.times .chip{text-align:center}
+.panel input{width:100%;background:#242527;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--paper);font:inherit}
+.panel input::placeholder{color:#7D7E80}
+.sum{position:sticky;top:100px;align-self:start}
+.sum h3{font-size:30px;margin-bottom:20px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0 0 24px;font-size:15px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;text-align:right;font-weight:600}
+.sum dd.empty{color:#77787A;font-weight:400}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:18px;margin-bottom:22px}
+.sum .tot b{font:400 36px Anton,sans-serif;color:var(--gold)}
+.sum .btn{width:100%}
+.sum .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.sum .fine{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0}
+
+/* cortes */
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cut{position:relative;border:0;padding:0;background:none;text-align:left;cursor:zoom-in}
+.cut .slot{border-radius:18px;aspect-ratio:4/5}
+.cut img{transition:transform .9s var(--ease),filter .6s}
+.cut:hover img{transform:scale(1.06)}
+.cut span{display:flex;justify-content:space-between;margin-top:14px;font-weight:600;font-size:15px}
+.cut span em{font-style:normal;color:var(--gold);font-size:13px;font-weight:500}
+.cut:nth-child(3n+2){margin-top:56px}
+
+/* produtos */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
+.prod:hover{transform:translateY(-6px);border-color:#D8162488}
+.prod .slot{aspect-ratio:1/1}
+.prod div.tx{padding:22px}
+.prod h3{font-size:26px}
+.prod p{margin:6px 0 14px;color:var(--muted);font-size:14px}
+.prod b{font:400 26px Anton,sans-serif;color:var(--gold)}
+
+/* espaço */
+.space .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center}
+.space .slot{border-radius:22px;aspect-ratio:5/4}
+.ticks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:16px}
+.ticks li{display:flex;gap:14px}
+.ticks svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+
+/* dúvidas */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;cursor:pointer;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);position:relative;transition:background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq details[open] summary i{background:#D8162426}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{overflow:hidden;height:0;transition:height .45s var(--ease)}
+.faq .ans p{margin:0 0 26px;color:var(--muted);max-width:42em}
+
+/* onde */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:12px 30px;margin:34px 0;font-size:15px}
+.hours dt{color:var(--muted)}
+.hours dd{margin:0;text-align:right}
+.map{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:#18191B;border:1px solid var(--line)}
+.map svg{width:100%;height:100%}
+.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%)}
+.pin b{display:block;width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);box-shadow:0 10px 20px #0008}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid var(--gold);animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.map small{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--muted)}
+
+.cta{text-align:center;border-top:1px solid var(--line)}
+.cta h2{margin-bottom:34px}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;width:60px;height:60px;border-radius:50%;border:0;background:#25D366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px #0006;transform:scale(0);transition:transform .5s var(--ease)}
+.fab.on{transform:scale(1)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px}
+
+.rv{opacity:0;transform:translateY(34px);filter:blur(10px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.seen{opacity:1;transform:none;filter:none}
+
+.cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:rgba(255,255,255,.14);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.3);color:#fff;font:600 13px Inter,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px -10px #000;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+.cursor.on{transform:translate(-50%,-50%) scale(1)}
+@media(hover:hover){.cut{cursor:none}}
+
+dialog{border:0;padding:0;border-radius:22px;width:min(460px,calc(100% - 32px));color:var(--paper);background:var(--card);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.dl{padding:32px}
+.dl h3{font-size:34px;margin-bottom:8px}
+.dl>p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.ok-ico{width:58px;height:58px;border-radius:50%;background:#D8162426;color:var(--gold);display:grid;place-items:center;margin-bottom:18px}
+.ok-ico svg{width:28px;height:28px}
+.bub{margin:20px 0;background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:14px;white-space:pre-wrap;color:#1F2C1F}
+.dl .btn{width:100%;background:#25D366;color:#fff}
+.dl .btn:hover{background:#1EB257}
+.dl .fine{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:#242527;cursor:pointer;font-size:22px;line-height:1}
+#lb{width:min(760px,calc(100% - 32px));background:transparent;box-shadow:none;overflow:visible}
+#lb .slot{border-radius:16px;aspect-ratio:4/5;max-height:80vh;margin:auto}
+#lb .x{right:-6px;top:-52px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#242527;cursor:pointer;font-size:20px;z-index:2}
+#lb .prev{left:-60px}#lb .next{right:-60px}
+#lb p{text-align:center;margin:12px 0 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,calc(100% + 40px));background:var(--paper);color:#16120D;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;transition:transform .5s var(--ease);max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+
+
+/* foto de fundo no site todo */
+html{background:#111214}
+body{background:transparent}
+.sitebg{position:fixed;inset:0;z-index:-5;background:#111214}
+.sitebg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.loaded .sitebg img{transform:scale(1)}
+.sec,.strip,footer{background:rgba(17,18,20,.86)}
+.book{background:rgba(22,23,25,.9)}
+.hero{background:transparent}
+@media(max-width:980px){
+ .top nav{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 18px}
+ .top nav.open{display:flex}
+ .top nav a{padding:12px 0;font-size:16px}
+ .menu{display:block}
+ .top .btn{display:none}
+ .svcs{grid-template-columns:1fr}
+ .booker{grid-template-columns:1fr}
+ .sum{position:static}
+ .cuts,.prods{grid-template-columns:repeat(2,1fr)}
+ .cut:nth-child(3n+2){margin-top:0}.cut:nth-child(even){margin-top:40px}
+ .space .wrap,.visit .wrap{grid-template-columns:1fr;gap:54px}
+ .head{display:block}.head .lead{margin-top:18px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 36px)}
+ .sec{padding:90px 0}
+ .hero .wrap{padding:100px 0 50px}
+ h1{line-height:1.04}
+
+ .facts{gap:22px}.facts b{font-size:24px}
+ .panel{padding:22px}
+ .svc h3{font-size:23px}.svc .pr{font-size:24px}
+ .cuts{gap:12px}.cut span{font-size:13px;display:block}.cut span em{display:block}
+ .prods{grid-template-columns:1fr}
+ .track span{font-size:24px}
+ #lb .prev{left:8px}#lb .next{right:8px}#lb .x{right:0}
+ .fab{right:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+<div class="sitebg slot ok" aria-hidden="true"><img src="assets/fotos/topo.jpg" alt=""></div>
+<div class="demo">Modelo demonstrativo / conceitual criado por Leal Web. Preços e horários são de exemplo.</div>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="#inicio" aria-label="Barbearia Leal Web, início"><img src="assets/logo-leal-web.svg" alt=""><b>LEAL WEB<small>BARBEARIA</small></b></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu principal">
+   <a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#cortes">Cortes</a><a href="#produtos">Produtos</a><a href="#duvidas">Dúvidas</a><a href="#visita">Onde estamos</a>
+  </nav>
+  <a class="btn" href="#agendar">Agendar horário</a>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ 
+ <div class="wrap">
+  <h1 class="split" aria-label="Corte na régua. Sem fila."><span class="ln">Corte na régua.</span><span class="ln"><em class="gd">Sem fila.</em></span></h1>
+  <p class="lead in" style="transition-delay:.6s">Escolha o serviço, o dia e o horário aqui no site. Quando chegar, sua cadeira já está te esperando.</p>
+  <div class="actions in" style="transition-delay:.75s">
+   <a class="btn" href="#agendar">Agendar meu horário</a>
+   <a class="btn ghost" href="#servicos">Ver serviços e valores</a>
+  </div>
+  <div class="facts in" style="transition-delay:.9s">
+   <div><b>Online</b>Agende em 1 minuto</div>
+   <div><b>Ter a sáb</b>9h às 20h</div>
+   <div><b>Pix e cartão</b>Na hora do corte</div>
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="track">
+ <span>Degradê</span><span>Navalhado</span><span>Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Corte infantil</span>
+ <span>Degradê</span><span>Navalhado</span><span>Barba</span><span>Pigmentação</span><span>Sobrancelha</span><span>Corte infantil</span>
+</div></div>
+
+<section class="sec" id="servicos">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="rv">Serviços<br><span>e valores</span></h2>
+   <p class="lead rv" style="--d:.1s">Toque em um serviço para já começar o agendamento com ele escolhido.</p>
+  </div>
+  <div class="svcs">
+   <div class="svc rv" data-s="Corte"><div><h3>Corte</h3><p>Máquina e tesoura, com acabamento.</p></div><i class="dots"></i><div class="pr">R$ 40<small>40 min</small></div></div>
+   <div class="svc rv" data-s="Degradê" style="--d:.05s"><div><h3>Degradê</h3><p>Do zero ao comprimento que você quiser.</p></div><i class="dots"></i><div class="pr">R$ 45<small>45 min</small></div></div>
+   <div class="svc rv" data-s="Barba"><div><h3>Barba</h3><p>Toalha quente, navalha e hidratação.</p></div><i class="dots"></i><div class="pr">R$ 35<small>30 min</small></div></div>
+   <div class="svc rv" data-s="Corte + barba" style="--d:.05s"><div><h3>Corte + barba</h3><p>O combo completo, com desconto.</p></div><i class="dots"></i><div class="pr">R$ 70<small>1h10</small></div></div>
+   <div class="svc rv" data-s="Pigmentação"><div><h3>Pigmentação</h3><p>Disfarça falhas na barba ou no cabelo.</p></div><i class="dots"></i><div class="pr">R$ 30<small>20 min</small></div></div>
+   <div class="svc rv" data-s="Sobrancelha" style="--d:.05s"><div><h3>Sobrancelha</h3><p>Na navalha ou na pinça.</p></div><i class="dots"></i><div class="pr">R$ 15<small>10 min</small></div></div>
+  </div>
+  <p class="small">Valores de exemplo para este modelo.</p>
+ </div>
+</section>
+
+<section class="sec book" id="agendar">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="rv">Agende<br><span>online</span></h2>
+   <p class="lead rv" style="--d:.1s">Escolha tudo aqui. Os horários já ocupados aparecem riscados, então não tem como marcar em cima de outra pessoa.</p>
+  </div>
+  <div class="booker">
+   <div class="panel rv">
+    <div class="step"><h4><i>1</i>Serviço</h4><div class="chips" id="bS"></div></div>
+    <div class="step"><h4><i>2</i>Dia</h4><div class="chips days" id="bD"></div></div>
+    <div class="step"><h4><i>3</i>Horário</h4><div class="times" id="bT"></div></div>
+    <div class="step"><h4><i>4</i>Seu nome</h4><input id="bN" placeholder="Como podemos te chamar?" autocomplete="off"></div>
+   </div>
+   <aside class="panel sum rv" style="--d:.1s" aria-live="polite">
+    <h3>Seu horário</h3>
+    <dl>
+     <dt>Serviço</dt><dd id="sS" class="empty">Escolha</dd>
+     <dt>Dia</dt><dd id="sD" class="empty">Escolha</dd>
+     <dt>Horário</dt><dd id="sT" class="empty">Escolha</dd>
+     <dt>Duração</dt><dd id="sM" class="empty">–</dd>
+    </dl>
+    <div class="tot"><span>Total</span><b id="sP">R$ 0</b></div>
+    <button class="btn" id="bGo" disabled>Confirmar agendamento</button>
+    <p class="fine">Modelo demonstrativo: nenhum horário é reservado de verdade.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="cortes">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="rv">Cortes<br><span>da casa</span></h2>
+   <p class="lead rv" style="--d:.1s">Toque em uma foto para ver maior.</p>
+  </div>
+  <div class="cuts">
+   <button class="cut rv" data-i="0"><div class="slot"><img src="assets/fotos/corte-1.jpg" alt="Degradê baixo com textura em cima" loading="lazy"><span class="tag">Foto 2</span></div><span>Degradê baixo <em>Ampliar</em></span></button>
+   <button class="cut rv" style="--d:.08s" data-i="1"><div class="slot"><img src="assets/fotos/corte-2.jpg" alt="Degradê navalhado" loading="lazy"><span class="tag">Foto 3</span></div><span>Navalhado <em>Ampliar</em></span></button>
+   <button class="cut rv" style="--d:.16s" data-i="2"><div class="slot"><img src="assets/fotos/corte-3.jpg" alt="Degradê com risco feito na navalha" loading="lazy"><span class="tag">Foto 4</span></div><span>Risco na navalha <em>Ampliar</em></span></button>
+   <button class="cut rv" data-i="3"><div class="slot"><img src="assets/fotos/corte-4.jpg" alt="Barba desenhada com toalha quente" loading="lazy"><span class="tag">Foto 5</span></div><span>Barba desenhada <em>Ampliar</em></span></button>
+   <button class="cut rv" style="--d:.08s" data-i="4"><div class="slot"><img src="assets/fotos/corte-5.jpg" alt="Cabelo cacheado com degradê" loading="lazy"><span class="tag">Foto 6</span></div><span>Cacheado + degradê <em>Ampliar</em></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="produtos" style="padding-top:0">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="rv">Leve para<br><span>casa</span></h2>
+   <p class="lead rv" style="--d:.1s">Os mesmos produtos que usamos na cadeira. Peça na hora do corte.</p>
+  </div>
+  <div class="prods">
+   <article class="prod rv"><div class="slot"><img src="assets/fotos/produto-1.jpg" alt="Pomada modeladora" loading="lazy"><span class="tag">Foto 8</span></div><div class="tx"><h3>Pomada efeito seco</h3><p>Fixação forte, sem brilho.</p><b>R$ 35</b></div></article>
+   <article class="prod rv" style="--d:.08s"><div class="slot"><img src="assets/fotos/produto-2.jpg" alt="Óleo para barba" loading="lazy"><span class="tag">Foto 9</span></div><div class="tx"><h3>Óleo para barba</h3><p>Hidrata e deixa macia.</p><b>R$ 30</b></div></article>
+   <article class="prod rv" style="--d:.16s"><div class="slot"><img src="assets/fotos/produto-3.jpg" alt="Shampoo" loading="lazy"><span class="tag">Foto 10</span></div><div class="tx"><h3>Shampoo 2 em 1</h3><p>Para cabelo e barba.</p><b>R$ 28</b></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec space" style="padding-top:0">
+ <div class="wrap">
+  <div class="slot rv" data-photo="espaco"><img src="assets/fotos/espaco.jpg" alt="Interior da barbearia" loading="lazy"><span class="tag">Foto 11 · espaço</span></div>
+  <div>
+   <h2 class="rv">Seu tempo<br><span>vale ouro</span></h2>
+   <p class="lead rv" style="--d:.1s;margin-top:24px">Um espaço pensado para você sentar, relaxar e sair renovado.</p>
+   <ul class="ticks">
+    <li class="rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4 10-10"/></svg>Lâmina nova e ferramentas limpas a cada cliente</li>
+    <li class="rv" style="--d:.22s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4 10-10"/></svg>Ar-condicionado, Wi-Fi e café por conta da casa</li>
+    <li class="rv" style="--d:.29s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4 10-10"/></svg>Atendimento com hora marcada, sem fila</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="duvidas" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Dúvidas<br><span>comuns</span></h2></div>
+  <div class="faq rv">
+   <details><summary>Posso ir sem marcar horário?<i></i></summary><div class="ans"><p>Pode, se tiver horário livre. Mas com agendamento você chega e já senta, sem esperar.</p></div></details>
+   <details><summary>Como faço para remarcar ou cancelar?<i></i></summary><div class="ans"><p>É só chamar no WhatsApp com pelo menos 2 horas de antecedência.</p></div></details>
+   <details><summary>Quais formas de pagamento vocês aceitam?<i></i></summary><div class="ans"><p>Pix, dinheiro e cartão de débito ou crédito.</p></div></details>
+   <details><summary>Fazem corte infantil?<i></i></summary><div class="ans"><p>Sim, a partir de 3 anos, sempre com um responsável junto.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec visit" id="visita" style="padding-top:0">
+ <div class="wrap">
+  <div>
+   <h2 class="rv">Onde<br><span>estamos</span></h2>
+   <p class="lead rv" style="--d:.1s;margin-top:24px">Endereço da barbearia aparece aqui<br>Bairro · Cidade, Estado</p>
+   <dl class="hours rv" style="--d:.15s">
+    <dt>Terça a sexta</dt><dd>9h às 20h</dd>
+    <dt>Sábado</dt><dd>8h às 17h</dd>
+    <dt>Domingo e segunda</dt><dd>Fechado</dd>
+   </dl>
+   <button class="btn rv" style="--d:.2s" data-map>Abrir no mapa</button>
+  </div>
+  <div class="map rv" style="--d:.1s" aria-label="Mapa ilustrativo">
+   <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="400" fill="#18191B"/>
+    <g stroke="#242527" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-20 110 H420"/><path d="M-20 270 C120 250 260 300 420 260"/><path d="M90 -20 V420"/><path d="M300 -20 C280 120 320 260 290 420"/></g>
+    <g stroke="#2C2D30" stroke-width="6" fill="none"><path d="M-20 190 H420"/><path d="M190 -20 V420"/><path d="M-20 340 H420"/></g>
+    <rect x="210" y="125" width="72" height="52" rx="8" fill="#202124"/><rect x="104" y="204" width="70" height="56" rx="8" fill="#202124"/><rect x="206" y="205" width="78" height="44" rx="8" fill="#2A1517"/>
+   </svg>
+   <div class="pin"><b></b></div>
+   <small>Mapa ilustrativo</small>
+  </div>
+ </div>
+</section>
+
+<section class="sec cta">
+ <div class="wrap">
+  <h2 class="rv">Bora dar<br><span>um tapa no visual?</span></h2>
+  <a class="btn rv" style="--d:.1s" href="#agendar">Agendar meu horário</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <a class="brand" href="#inicio"><img src="assets/logo-leal-web.svg" alt=""><b>LEAL WEB<small>BARBEARIA</small></b></a>
+ <p>Modelo demonstrativo / conceitual. Site criado por Leal Web.</p>
+</div></footer>
+
+<button class="fab" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></button>
+
+<dialog id="ok" aria-labelledby="okT">
+ <button class="x" aria-label="Fechar">×</button>
+ <div class="dl">
+  <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg></div>
+  <h3 id="okT">Horário reservado</h3>
+  <p>Num site real, a barbearia recebe o aviso na hora e você recebe a confirmação no WhatsApp:</p>
+  <div class="bub" id="okM"></div>
+  <button class="btn" id="okGo">Abrir no WhatsApp</button>
+  <p class="fine">Modelo demonstrativo: nada é enviado.</p>
+ </div>
+</dialog>
+
+<dialog id="lb" aria-label="Foto ampliada">
+ <button class="x" aria-label="Fechar">×</button>
+ <button class="nav prev" aria-label="Foto anterior">‹</button>
+ <div class="slot" id="lbS"><img alt=""><span class="tag"></span></div>
+ <button class="nav next" aria-label="Próxima foto">›</button>
+ <p></p>
+</dialog>
+
+<div class="cursor" id="cursor" aria-hidden="true">Visualizar</div>
+<div class="toast" role="status"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// fotos: se a foto existe, mostra; se não, fica o espaço marcado
+$$('.slot img').forEach(im=>{
+ const ok=()=>im.closest('.slot').classList.add('ok'),bad=()=>{im.style.display='none'};
+ if(im.complete){im.naturalWidth?ok():bad()} else {im.addEventListener('load',ok);im.addEventListener('error',bad)}
+});
+
+// título letra por letra
+$$('.split .ln').forEach((ln,li)=>{
+ const walk=n=>{[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}const ws=document.createElement('span');ws.className='w';[...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;ws.appendChild(s)});f.appendChild(ws)});c.replaceWith(f)}
+  else walk(c)})};walk(ln);
+ $$('.ch',ln).forEach((c,i)=>c.style.transitionDelay=(li*.18+i*.025)+'s');
+});
+addEventListener('load',()=>document.body.classList.add('loaded'));
+setTimeout(()=>document.body.classList.add('loaded'),900);
+
+const top_=$('#top'),fab=$('.fab');
+const onScroll=()=>{top_.classList.toggle('scrolled',scrollY>10);fab.classList.toggle('on',scrollY>innerHeight*.6)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const menu=$('.menu'),nav=$('#nav');
+menu.onclick=()=>{const o=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',o);nav.classList.toggle('open',o)};
+nav.onclick=e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+const toast=$('.toast');let tt;
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}
+
+// ---------- agendamento (demonstração) ----------
+const SV=$$('.svc').map(s=>({n:s.dataset.s,p:+s.querySelector('.pr').firstChild.textContent.replace(/\D/g,''),m:s.querySelector('.pr small').textContent}));
+const st={s:null,d:null,t:null};
+const bS=$('#bS'),bD=$('#bD'),bT=$('#bT'),bN=$('#bN');
+SV.forEach(v=>{const b=document.createElement('button');b.className='chip';b.textContent=v.n;b.setAttribute('aria-pressed','false');b.onclick=()=>pick('s',v.n);bS.appendChild(b)});
+const WD=['dom','seg','ter','qua','qui','sex','sáb'],hoje=new Date();
+let dias=[];for(let i=0;dias.length<6;i++){const d=new Date(hoje);d.setDate(hoje.getDate()+i);if(d.getDay()!==0&&d.getDay()!==1)dias.push(d)}
+dias.forEach((d,i)=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','false');b.innerHTML=`<small>${i===0&&d.toDateString()===hoje.toDateString()?'hoje':WD[d.getDay()]}</small><b>${d.getDate()}</b>`;b.onclick=()=>pick('d',i);bD.appendChild(b)});
+const HRS=['09:00','09:45','10:30','11:15','13:00','13:45','14:30','15:15','16:00','16:45','17:30','18:15','19:00'];
+function ocupados(i){const seed=dias[i].getDate()*7+i;return HRS.filter((h,k)=>((k*31+seed*17)%5)===0||((k+seed)%7)===0)}
+function drawTimes(){bT.innerHTML='';if(st.d===null){bT.innerHTML='<p style="margin:0;color:var(--muted);font-size:14px;grid-column:1/-1">Escolha um dia primeiro.</p>';return}
+ const occ=ocupados(st.d),sab=dias[st.d].getDay()===6;
+ HRS.filter(h=>!sab||h<'17:00').forEach(h=>{const b=document.createElement('button');b.className='chip';b.textContent=h;b.setAttribute('aria-pressed',String(st.t===h));
+  if(occ.includes(h)){b.disabled=true;b.title='Horário ocupado'}b.onclick=()=>pick('t',h);bT.appendChild(b)});
+ bT.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})}
+function pick(k,v){st[k]=v;if(k==='d'){st.t=null;drawTimes()}sync()}
+function sync(){
+ [...bS.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===st.s)));
+ [...bD.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===st.d)));
+ [...bT.querySelectorAll('.chip')].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===st.t)));
+ const sv=SV.find(v=>v.n===st.s);
+ const set=(id,txt)=>{const e=$(id);e.textContent=txt||'Escolha';e.classList.toggle('empty',!txt)};
+ set('#sS',st.s);set('#sD',st.d!==null?dataTxt(dias[st.d]):'');set('#sT',st.t);
+ $('#sM').textContent=sv?sv.m:'–';$('#sM').classList.toggle('empty',!sv);
+ const p=$('#sP'),novo='R$ '+(sv?sv.p:0);if(p.textContent!==novo){p.textContent=novo;p.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:350})}
+ $('#bGo').disabled=!(st.s&&st.d!==null&&st.t&&bN.value.trim());
+}
+function dataTxt(d){return `${WD[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`}
+bN.oninput=sync;drawTimes();sync();
+$$('.svc').forEach(s=>s.onclick=()=>{pick('s',s.dataset.s);$('#agendar').scrollIntoView({behavior:'smooth'})});
+const ok=$('#ok');
+$('#bGo').onclick=()=>{$('#okM').textContent=`Olá, ${bN.value.trim()}! Seu horário está confirmado ✂️\n${st.s} · ${dataTxt(dias[st.d])} às ${st.t}\nBarbearia Leal Web`;ok.showModal()};
+$('.x',ok).onclick=()=>ok.close();
+$('#okGo').onclick=()=>{ok.close();say('Modelo demonstrativo: num site real, abriria o WhatsApp.')};
+fab.onclick=()=>say('Modelo demonstrativo: num site real, abriria o WhatsApp da barbearia.');
+$('[data-map]').onclick=()=>say('Modelo demonstrativo: num site real, abriria o Google Maps.');
+
+// dúvidas
+$$('.faq details').forEach(d=>{const sm=$('summary',d),a=$('.ans',d);
+ sm.onclick=e=>{e.preventDefault();
+  if(d.open){a.style.height=a.scrollHeight+'px';requestAnimationFrame(()=>a.style.height='0px');setTimeout(()=>d.open=false,450)}
+  else{d.open=true;a.style.height='0px';requestAnimationFrame(()=>a.style.height=a.scrollHeight+'px');setTimeout(()=>a.style.height='auto',460)}}});
+
+// fotos ampliadas
+const lb=$('#lb'),cuts=$$('.cut');let cur=0;
+function show(i,dir=0){cur=(i+cuts.length)%cuts.length;const im=$('img',cuts[cur]),s=$('#lbS'),li=$('img',s);
+ li.src=im.getAttribute('src');li.alt=im.alt;li.style.display=im.style.display;s.classList.toggle('ok',$('.slot',cuts[cur]).classList.contains('ok'));
+ $('.tag',s).textContent=$('.tag',cuts[cur]).textContent;$('p',lb).textContent=$('span:not(.tag)',cuts[cur]).firstChild.textContent.trim();
+ if(dir){const e='cubic-bezier(.22,1,.36,1)';s.animate([{opacity:0,transform:`translateX(${dir*80}px) scale(.94) rotate(${dir*2}deg)`,filter:'blur(10px)'},{opacity:1,transform:'none',filter:'none'}],{duration:600,easing:e});$('p',lb).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:500,delay:120,easing:e,fill:'backwards'})}}
+cuts.forEach((c,i)=>c.onclick=()=>{show(i);lb.showModal()});
+$('.prev',lb).onclick=()=>show(cur-1,-1);$('.next',lb).onclick=()=>show(cur+1,1);$('.x',lb).onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1,-1);if(e.key==='ArrowRight')show(cur+1,1)});
+[ok,lb].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1),dx<0?1:-1)});
+
+// bolha "Visualizar"
+const bolha=$('#cursor');
+if(matchMedia('(hover:hover)').matches){
+ addEventListener('pointermove',e=>{bolha.style.left=e.clientX+'px';bolha.style.top=e.clientY+'px'});
+ cuts.forEach(c=>{c.addEventListener('pointerenter',()=>bolha.classList.add('on'));c.addEventListener('pointerleave',()=>bolha.classList.remove('on'));c.addEventListener('click',()=>bolha.classList.remove('on'))});
+}
+</script>
+</body>
+</html>
