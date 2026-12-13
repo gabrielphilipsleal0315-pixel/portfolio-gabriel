@@ -725,18 +725,20 @@ $$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault()
    no celular (sem mouse), desce e sobe sozinha enquanto o card está na tela */
 (()=>{
   const shots=[...document.querySelectorAll('.grid2 .cv.shot')];
-  const SPEED=170; /* pixels por segundo */
+  const SPEED=85; /* pixels por segundo */
   const dist=sh=>{const im=sh.querySelector('img');return Math.max(0,im.offsetHeight-sh.offsetHeight)};
   const down=sh=>{const im=sh.querySelector('img'),d=dist(sh);im.style.transition=`transform ${(d/SPEED).toFixed(2)}s linear`;im.style.transform=`translate3d(0,${-d}px,0)`;return d/SPEED};
   const up=sh=>{const im=sh.querySelector('img');im.style.transition='transform 1.4s cubic-bezier(.45,0,.2,1)';im.style.transform='translate3d(0,0,0)'};
   if (matchMedia('(hover:hover)').matches){
     shots.forEach(sh=>{const card=sh.closest('.proj');card.addEventListener('pointerenter',()=>down(sh));card.addEventListener('pointerleave',()=>up(sh))});
   } else {
-    const loops=new Map();
-    const run=sh=>{const go=()=>{const t=down(sh);loops.set(sh,setTimeout(()=>{up(sh);loops.set(sh,setTimeout(go,2600))},t*1000+1200))};loops.set(sh,setTimeout(go,900))};
-    const stop=sh=>{clearTimeout(loops.get(sh));loops.delete(sh);up(sh)};
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!loops.has(e.target))run(e.target)}else if(loops.has(e.target))stop(e.target)}),{threshold:.35});
-    shots.forEach(sh=>io.observe(sh));
+    /* no celular: só o card que está no meio da tela rola; os outros ficam parados no topo */
+    let active=null,timer=null,tick=false;
+    const loop=sh=>{const t=down(sh);timer=setTimeout(()=>{up(sh);timer=setTimeout(()=>{if(active===sh)loop(sh)},2600)},t*1000+1400)};
+    const pick=()=>{tick=false;const mid=innerHeight/2;let best=null,bd=Infinity;
+      shots.forEach(sh=>{const r=sh.getBoundingClientRect();const c=r.top+r.height/2,d=Math.abs(c-mid);if(d<bd&&d<innerHeight*.28){bd=d;best=sh}});
+      if(best===active)return; clearTimeout(timer); if(active)up(active); active=best; if(active)timer=setTimeout(()=>{if(active===best)loop(best)},700)};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(pick)}},{passive:true}); pick();
   }
 })();
 
