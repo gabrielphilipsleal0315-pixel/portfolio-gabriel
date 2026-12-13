@@ -13,7 +13,7 @@ Barbearias, salões, esmalterias, restaurantes e outros negócios do bairro.
 
 <br>
 
-<img src="assets/readme/portfolio-topo.jpg" alt="Topo do portfólio: título 'Sites que trazem clientes.' e cartões de projetos empilhados">
+<img src="assets/readme/portfolio-topo.jpg" alt="Topo do portfólio: título 'Seu negócio profissional na internet.' e cartões dos sites de exemplo empilhados">
 
 ## Sobre
 
@@ -26,9 +26,10 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 | Caminho | O que é |
 | --- | --- |
 | [`index.html`](index.html) | O portfólio completo, em um arquivo só |
+| [`demos/`](demos) | Os três sites de exemplo que abrem nos cards de projeto: barbearia, esmalteria e loja de camisas |
 | [`marca/logo/`](marca/logo) | Símbolo do logo em SVG e foto de perfil para redes sociais |
 | [`marca/videos/`](marca/videos) | Animações do logo (quadrada e horizontal com o nome) |
-| [`assets/`](assets) | Favicon, imagens de prévia de link e as imagens deste README |
+| [`assets/`](assets) | Favicon, imagem de prévia de link, prévias dos projetos, ícones das ferramentas, vídeo da logo e as imagens deste README |
 
 ## Destaques
 
@@ -38,8 +39,8 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 <td width="50%"><img src="assets/readme/portfolio-precos.jpg" alt="Seção de preços"></td>
 </tr>
 <tr>
-<td><b>Cartões que voam até os projetos.</b> Os cartões empilhados no topo descem com a rolagem e se encaixam na grade.</td>
-<td><b>Preço simples.</b> Plano principal, projeto sob medida e os três passos de como funciona.</td>
+<td><b>Projetos que dá para navegar.</b> Os cartões do topo descem com a rolagem e se encaixam na grade. Cada card mostra a página do site rolando e abre o site de verdade, no computador, no celular ou em tela cheia.</td>
+<td><b>Preço simples.</b> Os três sites mais pedidos (página de apresentação, agendamento online e pedidos pelo site), parcelamento e a opção de manutenção mensal.</td>
 </tr>
 <tr>
 <td width="50%"><img src="assets/readme/portfolio-rodape.jpg" alt="Rodapé preto com o logo animado e LEAL WEB gigante"></td>
@@ -58,12 +59,14 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 - Faixa contínua com os tipos de negócio atendidos
 - Barra flutuante "Fale comigo" que abre os botões de WhatsApp e e-mail
 - Rolagem suave e cursor "Ver projeto" sobre os projetos
+- Prévia de cada projeto rolando dentro do card (no celular, só o card do meio da tela)
+- Vídeo da logo no "Sobre mim", que só carrega quando aparece na tela
 
 ## Feito com
 
 HTML, CSS e JavaScript puros, sem framework. As animações usam [GSAP](https://gsap.com) com ScrollTrigger, e a rolagem suave usa [Lenis](https://lenis.darkroom.engineering). Fontes Inter e Inter Tight, do Google Fonts.
 
-O site é **um arquivo só**: abra o `index.html` no navegador (com internet, para carregar as bibliotecas e as fontes).
+O portfólio é **um arquivo só**: abra o `index.html` no navegador (com internet, para carregar as bibliotecas e as fontes). Os sites de exemplo ficam em `demos/`, cada um na sua pasta.
 
 ## Publicar no GitHub Pages
 
@@ -72,8 +75,8 @@ O site é **um arquivo só**: abra o `index.html` no navegador (com internet, pa
 
 ## Observações
 
-- Os projetos mostrados são telas de exemplo. A esmalteria é uma **demonstração conceitual**, e o cliente real da barbearia só aparece com autorização dele.
-- Foto e valores dos planos ainda vão ser preenchidos.
+- Os três projetos são **modelos demonstrativos / conceituais**, com o nome Leal Web: preços, endereços e pedidos são de exemplo e nada é enviado ou cobrado.
+- Clientes reais só aparecem com autorização deles.
 
 ---
 
