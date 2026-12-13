@@ -35,7 +35,7 @@ Este repositório tem o meu portfólio e a identidade visual da **Leal Web**.
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/portfolio-projetos.jpg" alt="Grade de últimos projetos"></td>
+<td width="50%"><img src="assets/readme/portfolio-projetos.jpg" alt="Grade de modelos demonstrativos"></td>
 <td width="50%"><img src="assets/readme/portfolio-precos.jpg" alt="Seção de preços"></td>
 </tr>
 <tr>

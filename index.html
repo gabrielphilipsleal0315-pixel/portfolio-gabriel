@@ -255,7 +255,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 </style>
 <section class="sec" id="projetos">
   <div class="wrap">
-    <div class="proj-head"><h2 class="h2" data-blur>Últimos projetos</h2><div class="glassT" id="glassT" aria-hidden="true"></div><svg class="glassS" id="glassS" aria-hidden="true"><defs><linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><filter id="gLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="gCards" clipPathUnits="userSpaceOnUse"><path id="gCardsP" d=""/></clipPath><clipPath id="gText" clipPathUnits="userSpaceOnUse"><text id="gTextT" clip-path="url(#gCards)">Últimos projetos</text></clipPath></defs><text id="gStroke" clip-path="url(#gCards)">Últimos projetos</text></svg></div>
+    <div class="proj-head"><h2 class="h2" data-blur>Modelos demonstrativos</h2><div class="glassT" id="glassT" aria-hidden="true"></div><svg class="glassS" id="glassS" aria-hidden="true"><defs><linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><filter id="gLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="gCards" clipPathUnits="userSpaceOnUse"><path id="gCardsP" d=""/></clipPath><clipPath id="gText" clipPathUnits="userSpaceOnUse"><text id="gTextT" clip-path="url(#gCards)">Modelos demonstrativos</text></clipPath></defs><text id="gStroke" clip-path="url(#gCards)">Modelos demonstrativos</text></svg></div>
     <div class="grid2">
       <a class="proj" href="demos/barbearia/index.html" data-demo="demos/barbearia/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv shot"><picture><source srcset="assets/previews/barbearia.webp" type="image/webp"><img src="assets/previews/barbearia.jpg" alt="Prévia da página completa da Barbearia Leal Web" loading="lazy" decoding="async"></picture></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
         <div class="meta"><div><b>Barbearia Leal Web</b><small>Site com agendamento online</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
@@ -789,7 +789,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
                       : gsap.set(cards,{rotate:i=>fan[i].r,xPercent:i=>fan[i].x,yPercent:i=>fan[i].y,opacity:1,scale:1});
   const endIntro = () => { if (intro && intro.isActive && intro.isActive()) { intro.progress(1); const t = fly.progress(); fly.progress(t ? 0 : 1).progress(t); } };
   addEventListener('wheel', endIntro, {passive:true}); addEventListener('touchmove', endIntro, {passive:true});
-  /* os cartões do topo descem voando e viram os cartões de "Últimos projetos" */
+  /* os cartões do topo descem voando e viram os cartões de "Modelos demonstrativos" */
   const targets = [...document.querySelectorAll('.grid2 .proj .img')];
   const map = [1, 2, 0];                 /* esmalteria→2º, marca→3º, barbearia→1º */
   const tCv = map.map(t => targets[t].querySelector('.cv'));
@@ -851,8 +851,19 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
       h2.appendChild(pr); const base = pr.getBoundingClientRect().top - r.top; pr.remove();
       [gT, gS].forEach(e => { e.style.width = r.width + 'px'; e.style.height = r.height + 'px'; });
       gS.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`); gS.setAttribute('width', r.width); gS.setAttribute('height', r.height);
-      texts.forEach(t => { t.setAttribute('x', 0); t.setAttribute('y', base);
-        t.style.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; t.style.letterSpacing = cs.letterSpacing; });
+      /* o título pode quebrar em duas linhas (no celular): as letras de vidro quebram nos mesmos lugares */
+      const words = [...h2.querySelectorAll('.wd')].filter(w => w.textContent.trim());
+      const src = words.length ? words : [h2];
+      /* posição sem a animação de entrada (offsetTop/offsetLeft não sofrem o deslocamento do efeito) */
+      const pos = w => { if (w.offsetParent && w.offsetParent === h2.offsetParent) return {x:w.offsetLeft - h2.offsetLeft, y:w.offsetTop - h2.offsetTop};
+        const o = h2.getBoundingClientRect(), q = w.getBoundingClientRect(); return {x:q.left - o.left, y:q.top - o.top}; };
+      const lines = []; src.forEach(w => { const p = w === h2 ? {x:0, y:0} : pos(w); const l = lines.find(x => Math.abs(x.top - p.y) < 4);
+        if (l) l.words.push(w.textContent.trim()); else lines.push({top:p.y, left:p.x + r.left, words:[w.textContent.trim()]}); });
+      const top0 = lines.length ? lines[0].top : 0;
+      texts.forEach(t => { t.textContent = ''; t.removeAttribute('x'); t.removeAttribute('y');
+        t.style.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; t.style.letterSpacing = cs.letterSpacing;
+        lines.forEach(l => { const ts = document.createElementNS('http://www.w3.org/2000/svg','tspan');
+          ts.setAttribute('x', (l.left - r.left).toFixed(1)); ts.setAttribute('y', (base - (lines[lines.length-1].top - l.top)).toFixed(1)); /* base = linha de base da ÚLTIMA linha */ ts.textContent = l.words.join(' '); t.appendChild(ts); }); });
     };
     const stack = $('#stack');
     const draw = () => {
