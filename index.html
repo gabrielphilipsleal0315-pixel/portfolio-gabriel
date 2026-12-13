@@ -703,7 +703,7 @@ function openPv(href){ lastFocus = document.activeElement; const has = !!href; p
   if (has){ if (pvF.getAttribute('src')!==href){ pvF.classList.remove('ready'); pvF.src = href; } }
   pv.classList.add('on'); pv.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; if (window.__lenis) window.__lenis.stop(); cur.classList.remove('on'); $('#pvX').focus(); }
 function setFull(on){ pv.classList.toggle('full',on); const b=$('#pvOpen'); b.setAttribute('aria-pressed',String(on)); b.querySelector('span').textContent = on ? 'Sair da tela cheia' : 'Tela cheia'; }
-$('#pvOpen').addEventListener('click',()=>setFull(!pv.classList.contains('full')));
+$('#pvOpen').addEventListener('click',()=>{ const src=pvF.getAttribute('src'); if(src) location.href = src + (src.includes('?')?'&':'?') + 'tela=cheia'; });
 function closePv(){ setFull(false); pv.classList.remove('on'); pv.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; if (window.__lenis) window.__lenis.start(); if (lastFocus) lastFocus.focus(); }
 pvF.addEventListener('load',()=>{ pvF.classList.add('ready'); try{ pvF.contentWindow.addEventListener('keydown',e=>{ if(e.key==='Escape') (pv.classList.contains('full') ? setFull(false) : closePv()) }) }catch(_){} });
 /* a página do projeto mostra as informações do card que foi clicado */
