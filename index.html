@@ -190,7 +190,8 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 
 /* prévia que rola: a página inteira do projeto desce devagar dentro do card */
 .cv.shot{background:#0E0F10;display:block}
-.cv.shot img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;transform:translate3d(0,0,0);will-change:transform;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.cv.shot img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;transform:translate3d(0,0,0);transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+/* a imagem só vira camada de GPU enquanto rola: no celular, três páginas inteiras ao mesmo tempo estouravam a memória e ficavam pretas */
 .proj:hover .img .cv.shot,a.proj:hover .img .cv.shot{transform:none}
 .hcard .cv.shot img{height:100%;object-fit:cover;object-position:top}
 .cv.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.18));pointer-events:none}
@@ -728,8 +729,8 @@ $$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault()
   const shots=[...document.querySelectorAll('.grid2 .cv.shot')];
   const SPEED=85; /* pixels por segundo */
   const dist=sh=>{const im=sh.querySelector('img');return Math.max(0,im.offsetHeight-sh.offsetHeight)};
-  const down=sh=>{const im=sh.querySelector('img'),d=dist(sh);im.style.transition=`transform ${(d/SPEED).toFixed(2)}s linear`;im.style.transform=`translate3d(0,${-d}px,0)`;return d/SPEED};
-  const up=sh=>{const im=sh.querySelector('img');im.style.transition='transform 1.4s cubic-bezier(.45,0,.2,1)';im.style.transform='translate3d(0,0,0)'};
+  const down=sh=>{const im=sh.querySelector('img'),d=dist(sh);clearTimeout(im._wc);im.style.willChange='transform';im.style.transition=`transform ${(d/SPEED).toFixed(2)}s linear`;im.style.transform=`translate3d(0,${-d}px,0)`;return d/SPEED};
+  const up=sh=>{const im=sh.querySelector('img');im.style.transition='transform 1.4s cubic-bezier(.45,0,.2,1)';im.style.transform='translate3d(0,0,0)';clearTimeout(im._wc);im._wc=setTimeout(()=>{im.style.willChange=''},1600)};
   if (matchMedia('(hover:hover)').matches){
     shots.forEach(sh=>{const card=sh.closest('.proj');card.addEventListener('pointerenter',()=>down(sh));card.addEventListener('pointerleave',()=>up(sh))});
   } else {
