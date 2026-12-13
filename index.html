@@ -142,9 +142,9 @@ p{margin:0}a{color:inherit;text-decoration:none}
       <a class="btn" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-in><span class="av"><svg><use href="#lw"/></svg></span>Fale comigo no WhatsApp</a>
     </div>
     <div class="stack" id="stack" aria-hidden="true">
-      <div class="hcard"><div class="cv nail"><div class="top">Esmalteria Rosé <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div></div>
-      <div class="hcard"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
-      <div class="hcard"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div></div>
+      <div class="hcard"><div class="cv shot"><img src="assets/previews/esmalteria.jpg" alt="" decoding="async"></div></div>
+      <div class="hcard"><div class="cv shot"><img src="assets/previews/loja.jpg" alt="" decoding="async"></div></div>
+      <div class="hcard"><div class="cv shot"><img src="assets/previews/barbearia.jpg" alt="" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -187,6 +187,12 @@ a.proj:hover .img .cv,.proj:hover .img .cv{transform:scale(1.05)}
 .empty{background:repeating-linear-gradient(135deg,#EDEDED 0 14px,#F3F3F3 14px 28px);align-items:center;justify-content:center;text-align:center;color:var(--gray2);font:600 20px/1.2 "Inter Tight",system-ui,sans-serif}
 .cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:rgba(255,255,255,.28);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.45);color:#0A0A0A;font:600 13px "Inter",system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
 .grid2 .nail p{visibility:hidden}
+
+/* prévia que rola: a página inteira do projeto desce devagar dentro do card */
+.cv.shot{background:#0E0F10;display:block}
+.cv.shot img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;transform:translate3d(0,0,0);will-change:transform;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.proj:hover .img .cv.shot,a.proj:hover .img .cv.shot{transform:none}
+.cv.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.18));pointer-events:none}
 .ptag{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,255,255,.9);color:#0A0A0A;font:600 12px "Inter",system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
 .proj .meta .vp{display:inline-flex;align-items:center;gap:5px;color:var(--gray2);transition:color .25s}
 /* seta que sai pela direita e volta pela esquerda a cada passada do mouse */
@@ -249,11 +255,11 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
   <div class="wrap">
     <div class="proj-head"><h2 class="h2" data-blur>Últimos projetos</h2><div class="glassT" id="glassT" aria-hidden="true"></div><svg class="glassS" id="glassS" aria-hidden="true"><defs><linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><filter id="gLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="gCards" clipPathUnits="userSpaceOnUse"><path id="gCardsP" d=""/></clipPath><clipPath id="gText" clipPathUnits="userSpaceOnUse"><text id="gTextT" clip-path="url(#gCards)">Últimos projetos</text></clipPath></defs><text id="gStroke" clip-path="url(#gCards)">Últimos projetos</text></svg></div>
     <div class="grid2">
-      <a class="proj" href="demos/barbearia/index.html" data-demo="demos/barbearia/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv barber"><div class="top">Navalha &amp; Cia <em>Serviços · Horários · Contato</em></div><div class="pole"></div><h4>Seu horário,<br>sem fila.</h4><div class="slots"><i>09:00</i><i>10:00</i><i class="on">14:30</i><i>15:30</i><i>18:00</i></div></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
+      <a class="proj" href="demos/barbearia/index.html" data-demo="demos/barbearia/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv shot"><img src="assets/previews/barbearia.jpg" alt="Prévia da página completa da Barbearia Leal Web" loading="lazy" decoding="async"></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
         <div class="meta"><div><b>Barbearia Leal Web</b><small>Site com agendamento online</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
-      <a class="proj" href="demos/esmalteria/index.html" data-demo="demos/esmalteria/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv nail"><div class="top">Esmalteria Leal Web <em>Serviços · Galeria</em></div><div class="bottles"><i style="height:80px;background:#C2185B"></i><i style="height:96px;background:#E57399"></i><i style="height:70px;background:#8E1F3A"></i></div><h4>Cuidado que<br>dá para ver.</h4><p>Demonstração conceitual</p></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
+      <a class="proj" href="demos/esmalteria/index.html" data-demo="demos/esmalteria/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv shot"><img src="assets/previews/esmalteria.jpg" alt="Prévia da página completa da Esmalteria Leal Web" loading="lazy" decoding="async"></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
         <div class="meta"><div><b>Esmalteria Leal Web</b><small>Página de apresentação</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
-      <a class="proj" href="demos/loja/index.html" data-demo="demos/loja/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv brandc"><svg><use href="#lw"/></svg><b>LEAL <span>WEB</span></b></div></div>
+      <a class="proj" href="demos/loja/index.html" data-demo="demos/loja/index.html" data-tipo="Modelo demonstrativo / conceitual" data-cursor="Ver projeto"><div class="img"><div class="cv shot"><img src="assets/previews/loja.jpg" alt="Prévia da página completa da loja Leal Web Mantos" loading="lazy" decoding="async"></div><span class="ptag">Modelo Demonstrativo / Conceitual</span></div>
         <div class="meta"><div><b>Leal Web Mantos</b><small>Pedidos pelo site</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Ver projeto</span></div></a>
       <a class="proj nocur" href="https://wa.me/5511984927477?text=Oi%2C%20Gabriel%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><div class="img"><div class="cv empty"><span class="et">O seu negócio<br>pode ser o próximo.</span><span class="wabtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Chamar no WhatsApp</span></div></div>
         <div class="meta"><div><b>Seu site aqui</b><small>Vaga aberta</small></div><span class="vp"><span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Fale comigo</span></div></a>
@@ -715,6 +721,25 @@ const fillPv = a => {
   $('#pv .scope').innerHTML = parts.map(t=>`<span>${t}</span>`).join('');
 };
 $$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); fillPv(a); openPv(a.dataset.demo) }));
+/* prévia rolável dos cards: com mouse, desce ao passar por cima e volta ao tirar;
+   no celular (sem mouse), desce e sobe sozinha enquanto o card está na tela */
+(()=>{
+  const shots=[...document.querySelectorAll('.grid2 .cv.shot')];
+  const SPEED=170; /* pixels por segundo */
+  const dist=sh=>{const im=sh.querySelector('img');return Math.max(0,im.offsetHeight-sh.offsetHeight)};
+  const down=sh=>{const im=sh.querySelector('img'),d=dist(sh);im.style.transition=`transform ${(d/SPEED).toFixed(2)}s linear`;im.style.transform=`translate3d(0,${-d}px,0)`;return d/SPEED};
+  const up=sh=>{const im=sh.querySelector('img');im.style.transition='transform 1.4s cubic-bezier(.45,0,.2,1)';im.style.transform='translate3d(0,0,0)'};
+  if (matchMedia('(hover:hover)').matches){
+    shots.forEach(sh=>{const card=sh.closest('.proj');card.addEventListener('pointerenter',()=>down(sh));card.addEventListener('pointerleave',()=>up(sh))});
+  } else {
+    const loops=new Map();
+    const run=sh=>{const go=()=>{const t=down(sh);loops.set(sh,setTimeout(()=>{up(sh);loops.set(sh,setTimeout(go,2600))},t*1000+1200))};loops.set(sh,setTimeout(go,900))};
+    const stop=sh=>{clearTimeout(loops.get(sh));loops.delete(sh);up(sh)};
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!loops.has(e.target))run(e.target)}else if(loops.has(e.target))stop(e.target)}),{threshold:.35});
+    shots.forEach(sh=>io.observe(sh));
+  }
+})();
+
 $('#pvX').addEventListener('click',closePv);
 pv.addEventListener('click',e=>{ if (e.target===pv) closePv() });
 addEventListener('keydown',e=>{ if (e.key==='Escape' && pv.classList.contains('on')) (pv.classList.contains('full') ? setFull(false) : closePv()) });
