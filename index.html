@@ -641,8 +641,8 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 <script>
 {
 const reduce = false; /* animações sempre ligadas */
-/* modo leve: em aparelhos de toque (celular e tablet) ou com "reduzir movimento" ligado, as animações ficam mais simples. No computador fica tudo, com a janela de qualquer tamanho */
-const leve = matchMedia('(hover:none) and (pointer:coarse), (prefers-reduced-motion:reduce)').matches;
+/* modo leve: em aparelhos de toque (celular e tablet) as animações ficam mais simples. No computador fica tudo, com a janela de qualquer tamanho */
+const leve = matchMedia('(hover:none) and (pointer:coarse)').matches;
 if (leve) document.documentElement.classList.add('leve');
 const B = px => leve ? {} : {filter:`blur(${px}px)`};
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
