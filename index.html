@@ -180,6 +180,7 @@ p{margin:0}a{color:inherit;text-decoration:none}
 @supports (backdrop-filter:url(#x)) and (not (-webkit-touch-callout:none)){.glassT{backdrop-filter:url(#gLens) blur(2px) saturate(1.9) brightness(1.45)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glassT{background:rgba(255,255,255,.55)}}
 .leve .glassT,.leve .glassS{display:none}
+.wd.rd{opacity:.18;transition:opacity .3s ease}.wd.rd.on{opacity:1}
 .leve .hero .stack{display:none}
 .glassS{position:absolute;left:0;top:0;z-index:5;overflow:visible;pointer-events:none}
 .glassS #gStroke{fill:none;stroke:url(#gEdge);stroke-width:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
@@ -341,7 +342,7 @@ a.proj .img{transition:box-shadow .5s}a.proj:hover .img{box-shadow:0 24px 50px -
 .photo .pvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @keyframes lfl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-2deg)}}
 .socials{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
-.socials a{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .2s}
+.socials a{width:34px;height:34px;border-radius:50%;background:rgba(5,8,11,.72);display:grid;place-items:center;transition:background .2s}
 .socials a:hover{background:#000}
 .socials svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8}
 .ab .name{margin-top:16px;font:600 19px "Inter Tight",system-ui,sans-serif}.ab .role{color:var(--gray);font-size:14px}
@@ -703,7 +704,7 @@ if (matchMedia('(hover:hover)').matches) {
 
 /* vídeo do "Sobre mim": toca só quando está na tela */
 const pvid = $('#pvid');
-if (pvid && 'IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { const p = pvid.play(); if (p && p.catch) p.catch(()=>{}); } else pvid.pause(); }),{threshold:.15}).observe(pvid);
+if (pvid && !leve && 'IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { const p = pvid.play(); if (p && p.catch) p.catch(()=>{}); } else pvid.pause(); }),{threshold:.15}).observe(pvid);
 
 /* caixas de preço com a mesma altura no computador */
 const pbs = $$('.plans .pricebox');
@@ -744,8 +745,8 @@ $$('a[data-demo]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault()
   const up=sh=>{const im=sh.querySelector('img');im.style.transition='transform 1.4s cubic-bezier(.45,0,.2,1)';im.style.transform='translate3d(0,0,0)';clearTimeout(im._wc);im._wc=setTimeout(()=>{im.style.willChange=''},1600)};
   if (matchMedia('(hover:hover)').matches){
     shots.forEach(sh=>{const card=sh.closest('.proj');card.addEventListener('pointerenter',()=>down(sh));card.addEventListener('pointerleave',()=>up(sh))});
-  } else {
-    /* no celular: só o card que está no meio da tela rola; os outros ficam parados no topo */
+  } else if (!leve) {
+    /* sem mouse (fora do modo leve): só o card que está no meio da tela rola; os outros ficam parados no topo */
     let active=null,timer=null,tick=false;
     const loop=sh=>{const t=down(sh);timer=setTimeout(()=>{up(sh);timer=setTimeout(()=>{if(active===sh)loop(sh)},2600)},t*1000+1400)};
     const pick=()=>{tick=false;const mid=innerHeight/2;let best=null,bd=Infinity;
@@ -761,7 +762,7 @@ addEventListener('keydown',e=>{ if (e.key==='Escape' && pv.classList.contains('o
 $$('#pvSeg button').forEach(b=>b.addEventListener('click',()=>{ $$('#pvSeg button').forEach(x=>x.classList.toggle('on',x===b)); pv.classList.toggle('phone', b.dataset.v==='phone') }));
 
 /* ---------- animações ---------- */
-if (window.gsap && window.ScrollTrigger && !reduce) {
+if (window.gsap && window.ScrollTrigger && !reduce && !leve) {
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis && !leve) {
     const lenis = new Lenis({lerp:.1}); window.__lenis = lenis;
@@ -781,7 +782,10 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
   /* textos que escurecem enquanto você lê */
   $$('[data-read]').forEach(el=>{ const w=split(el);
-    gsap.fromTo(w,{opacity:.18},{opacity:1,stagger:.04,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}}) });
+    /* leve: só troca a classe das palavras que mudam de estado (em vez de recalcular todas a cada movimento) */
+    w.forEach(x=>x.classList.add('rd')); let lit=0;
+    ScrollTrigger.create({trigger:el,start:'top 80%',end:'bottom 45%',onUpdate:st=>{ const n=Math.round(st.progress*w.length); if(n===lit) return;
+      if(n>lit){ for(let i=lit;i<n;i++) w[i].classList.add('on') } else { for(let i=n;i<lit;i++) w[i].classList.remove('on') } lit=n; }}) });
 
   /* entradas simples */
   $$('[data-in]').forEach(el=>gsap.from(el,{...B(6),y:30,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
